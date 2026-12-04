@@ -111,7 +111,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] font-['Inter',sans-serif] flex flex-col">
+    <div className="min-h-screen bg-gray-50 font-['Inter',sans-serif] flex flex-col">
       {/* Navbar */}
       <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center gap-3">
@@ -124,26 +124,49 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
           </button>
           <span className="text-gray-200">|</span>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#0f1115] flex items-center justify-center">
               <BrainCircuit size={15} className="text-white" />
             </div>
-            <span className="font-bold text-gray-900">CivicSahayak</span>
+            <span className="font-semibold text-[#0f1115] tracking-tight">CivicSahayak</span>
           </div>
         </div>
       </nav>
 
       {/* Content */}
-      <div className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
+      <div className="flex-1 flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-xl">
 
-          {/* Role toggle */}
-          <div className="flex rounded-xl border border-gray-200 bg-white p-1 mb-6 shadow-sm">
+          {/* Hero banner with city image */}
+          <div className="relative rounded-3xl overflow-hidden mb-8 aspect-[16/9] sm:aspect-[4/3]">
+            <img src="/city.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+            <div className="absolute inset-0 flex flex-col justify-end p-8">
+              <span className="text-[11px] uppercase tracking-[0.18em] bg-white/10 text-white px-4 py-1.5 rounded-full w-fit mb-4 backdrop-blur-sm">
+                {role === 'citizen' ? 'Citizen Portal' : 'Officer Portal'}
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
+                {mode === 'login' ? 'Welcome back' : 'Create your account'}
+              </h1>
+              <p className="text-white/80 text-sm sm:text-base mt-2 max-w-md">
+                {role === 'citizen'
+                  ? mode === 'login'
+                    ? 'Sign in to track and manage your complaints.'
+                    : 'Register to submit and track civic complaints.'
+                  : mode === 'login'
+                    ? 'Sign in to access your officer dashboard.'
+                    : 'Create an officer account with your department invite code.'}
+              </p>
+            </div>
+          </div>
+
+          {/* Role toggle - pill chips */}
+          <div className="flex gap-3 mb-8">
             <button
               onClick={() => handleRoleSwitch('citizen')}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-semibold transition-all ${
                 role === 'citizen'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-[#0f1115] text-white shadow-sm'
+                  : 'bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-700 shadow-sm'
               }`}
             >
               <Users size={16} />
@@ -151,10 +174,10 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
             </button>
             <button
               onClick={() => handleRoleSwitch('officer')}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-full text-sm font-semibold transition-all ${
                 role === 'officer'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-[#0f1115] text-white shadow-sm'
+                  : 'bg-white text-gray-500 border border-gray-200 hover:border-gray-300 hover:text-gray-700 shadow-sm'
               }`}
             >
               <Landmark size={16} />
@@ -163,14 +186,14 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
           </div>
 
           {/* Card */}
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8">
+          <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 sm:p-8 hover:shadow-lg transition-shadow duration-300">
             {/* Mode tabs */}
-            <div className="flex border-b border-gray-100 mb-7">
+            <div className="flex border-b border-gray-100 mb-8">
               <button
                 onClick={() => handleModeSwitch('login')}
-                className={`flex-1 pb-3 text-sm font-semibold border-b-2 transition-colors ${
+                className={`flex-1 pb-4 text-sm font-semibold border-b-2 transition-colors ${
                   mode === 'login'
-                    ? 'border-indigo-600 text-indigo-600'
+                    ? 'border-[#0f1115] text-[#0f1115]'
                     : 'border-transparent text-gray-400 hover:text-gray-600'
                 }`}
               >
@@ -178,9 +201,9 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
               </button>
               <button
                 onClick={() => handleModeSwitch('signup')}
-                className={`flex-1 pb-3 text-sm font-semibold border-b-2 transition-colors ${
+                className={`flex-1 pb-4 text-sm font-semibold border-b-2 transition-colors ${
                   mode === 'signup'
-                    ? 'border-indigo-600 text-indigo-600'
+                    ? 'border-[#0f1115] text-[#0f1115]'
                     : 'border-transparent text-gray-400 hover:text-gray-600'
                 }`}
               >
@@ -188,20 +211,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
               </button>
             </div>
 
-            <h1 className="text-xl font-bold text-gray-900 mb-1">
-              {mode === 'login' ? 'Welcome back' : 'Create your account'}
-            </h1>
-            <p className="text-sm text-gray-500 mb-6">
-              {role === 'citizen'
-                ? mode === 'login'
-                  ? 'Sign in to track and manage your complaints.'
-                  : 'Register to submit and track civic complaints.'
-                : mode === 'login'
-                  ? 'Sign in to access your officer dashboard.'
-                  : 'Create an officer account with your department invite code.'}
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               {/* Name — signup only */}
               {mode === 'signup' && (
                 <div>
@@ -214,7 +224,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="Priya Sharma"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                   />
                 </div>
               )}
@@ -230,7 +240,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                  className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                 />
               </div>
 
@@ -247,15 +257,15 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder={mode === 'signup' ? 'Min. 8 characters' : '••••••••'}
-                    className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                    className="w-full px-4 py-3 pr-12 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(v => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                     tabIndex={-1}
                   >
-                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
@@ -271,7 +281,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
                       required
                       value={departmentId}
                       onChange={e => setDepartmentId(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition appearance-none"
                     >
                       <option value="">Select your department</option>
                       {departments.map(d => (
@@ -290,9 +300,9 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
                       value={inviteCode}
                       onChange={e => setInviteCode(e.target.value)}
                       placeholder="Provided by your department admin"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
                     />
-                    <p className="text-xs text-gray-400 mt-1">
+                    <p className="text-xs text-gray-400 mt-1.5">
                       Contact your department administrator for the invite code.
                     </p>
                   </div>
@@ -301,7 +311,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
 
               {/* Error */}
               {error && (
-                <div className="rounded-lg bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700">
+                <div className="rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
@@ -310,9 +320,9 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-colors mt-2 shadow-md shadow-indigo-100"
+                className="w-full flex items-center justify-center gap-2 bg-[#0f1115] hover:bg-[#0f1115]/90 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-full transition-colors mt-1 shadow-sm shadow-[#0f1115]/20"
               >
-                {loading && <Loader2 size={16} className="animate-spin" />}
+                {loading && <Loader2 size={18} className="animate-spin" />}
                 {loading
                   ? 'Please wait…'
                   : mode === 'login'
@@ -322,7 +332,7 @@ export default function AuthScreen({ initialRole, onBack }: Props) {
             </form>
           </div>
 
-          <p className="text-center text-xs text-gray-400 mt-5">
+          <p className="text-center text-xs text-gray-400 mt-6">
             CivicSahayak · Smart India Hackathon 2026
           </p>
         </div>

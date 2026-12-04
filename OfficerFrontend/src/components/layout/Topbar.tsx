@@ -28,25 +28,25 @@ export default function Topbar({ onRefresh, refreshing }: Props) {
 
   return (
     <header className="bg-white border-b border-gray-100 sticky top-0 z-20">
-      <div className="h-14 flex items-center justify-between px-6">
+      <div className="h-16 flex items-center justify-between px-6 max-w-6xl mx-auto">
         <div>
-          <h1 className="text-sm font-semibold text-gray-900">{title}</h1>
-          <p className="text-[11px] text-gray-400">Smart City Civic Portal · Officer View</p>
+          <h1 className="text-base font-semibold tracking-tight text-[#0f1115]">{title}</h1>
+          <p className="text-[11px] text-gray-500 mt-0.5">Smart City Civic Portal · Officer View</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {onRefresh && (
             <button
               onClick={onRefresh}
               disabled={refreshing}
-              className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-indigo-600 transition-colors disabled:opacity-50"
+              className="flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-[#0f1115] transition-colors disabled:opacity-50 rounded-full px-3 py-1.5 hover:bg-gray-50"
             >
               <RefreshCw size={13} className={refreshing ? 'animate-spin' : ''} />
               Refresh
             </button>
           )}
 
-          <div className="flex items-center gap-2 text-xs border-l border-gray-100 pl-3">
+          <div className="flex items-center gap-2 text-xs border-l border-gray-100 pl-4">
             {backendOnline === false ? (
               <>
                 <WifiOff size={12} className="text-orange-400" />
@@ -69,7 +69,7 @@ export default function Topbar({ onRefresh, refreshing }: Props) {
 
       {/* Demo mode banner */}
       {backendOnline === false && (
-        <div className="bg-orange-50 border-t border-orange-100 px-6 py-1.5 text-[11px] text-orange-600 flex items-center gap-2">
+        <div className="bg-orange-50 border-t border-orange-100 px-6 py-2 text-[11px] text-orange-600 flex items-center gap-2 max-w-6xl mx-auto">
           <WifiOff size={11} />
           Backend not reachable — showing demo data. Start the FastAPI server to use live data.
         </div>

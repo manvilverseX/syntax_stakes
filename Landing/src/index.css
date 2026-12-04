@@ -1,5 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
+
+/* Re-map indigo to the ink palette so the login screen matches the landing page. */
+@theme {
+  --color-indigo-50: #F4F5F7;
+  --color-indigo-100: #E9EBEF;
+  --color-indigo-200: #D3D7DE;
+  --color-indigo-300: #A8AFBB;
+  --color-indigo-500: #3B4049;
+  --color-indigo-600: #0F1115;
+  --color-indigo-700: #2A2E36;
+}
+
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 * {
   box-sizing: border-box;

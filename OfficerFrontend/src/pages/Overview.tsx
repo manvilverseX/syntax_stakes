@@ -109,54 +109,60 @@ export default function Overview() {
     : 0
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-6xl mx-auto space-y-10 px-4 sm:px-6 lg:px-8 py-8">
 
-      {/* Hero banner */}
-      <div className="bg-indigo-600 rounded-2xl px-6 py-5 flex items-center justify-between">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <Shield size={14} className="text-indigo-200" />
-            <span className="text-xs text-indigo-200 font-semibold uppercase tracking-wide">
-              Officer Dashboard
-            </span>
+      {/* Hero banner with city photo */}
+      <div className="relative rounded-3xl overflow-hidden aspect-[16/9] sm:aspect-[21/8] bg-[#0f1115]">
+        <img src="/city.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/10" />
+        <div className="absolute inset-0 flex items-end p-6 sm:p-10">
+          <div className="w-full text-white">
+            <div className="flex items-center gap-2 mb-3">
+              <Shield size={14} className="text-blue-400" />
+              <span className="text-[11px] uppercase tracking-[0.18em] bg-white/10 text-white/80 px-3 py-1 rounded-full backdrop-blur-sm">
+                Officer Dashboard
+              </span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight">
+              Good to see you, <span className="serif italic font-normal">Officer</span>.
+            </h1>
+            <p className="text-white/70 text-sm sm:text-base mt-2 max-w-xl">
+              {stats.open} open grievance{stats.open !== 1 ? 's' : ''} need your attention today.
+            </p>
+            <button
+              onClick={() => navigate('/queue')}
+              className="mt-5 flex items-center gap-2 bg-white text-[#0f1115] text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-gray-100 transition shrink-0"
+            >
+              View queue <ArrowRight size={14} />
+            </button>
           </div>
-          <h2 className="text-white text-xl font-bold">Good to see you, Officer.</h2>
-          <p className="text-indigo-200 text-sm mt-0.5">
-            {stats.open} open grievance{stats.open !== 1 ? 's' : ''} need your attention today.
-          </p>
         </div>
-        <button
-          onClick={() => navigate('/queue')}
-          className="flex items-center gap-2 bg-white text-indigo-700 text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-indigo-50 transition shrink-0"
-        >
-          View queue <ArrowRight size={14} />
-        </button>
       </div>
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Stat cards - primary row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
         <StatCard
-          icon={<TrendingUp size={18} className="text-indigo-600" />}
-          iconBg="bg-indigo-100"
+          icon={<TrendingUp size={20} className="text-blue-500" />}
+          iconBg="bg-blue-50"
           label="Total Grievances"
           value={stats.total}
         />
         <StatCard
-          icon={<Clock size={18} className="text-yellow-600" />}
-          iconBg="bg-yellow-100"
+          icon={<Clock size={20} className="text-amber-500" />}
+          iconBg="bg-amber-50"
           label="Open"
           value={stats.open}
           sub={`${resolutionRate}% resolved`}
         />
         <StatCard
-          icon={<CheckCircle2 size={18} className="text-emerald-600" />}
-          iconBg="bg-emerald-100"
+          icon={<CheckCircle2 size={20} className="text-emerald-500" />}
+          iconBg="bg-emerald-50"
           label="Resolved / Closed"
           value={stats.resolved}
         />
         <StatCard
-          icon={<AlertTriangle size={18} className="text-red-600" />}
-          iconBg="bg-red-100"
+          icon={<AlertTriangle size={20} className="text-red-500" />}
+          iconBg="bg-red-50"
           label="Escalated"
           value={stats.escalated}
           alert={stats.escalated > 0}
@@ -164,54 +170,59 @@ export default function Overview() {
       </div>
 
       {/* Secondary stat cards */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-orange-100 flex items-center justify-center shrink-0">
-            <Flame size={18} className="text-orange-600" />
+      <div className="grid grid-cols-2 gap-5 sm:gap-6">
+        <div className="bg-white rounded-3xl border border-gray-100 p-6 flex items-center gap-5">
+          <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center shrink-0">
+            <Flame size={20} className="text-orange-500" />
           </div>
           <div>
-            <p className="text-2xl font-bold text-gray-900">{stats.overdueSLA}</p>
-            <p className="text-xs text-gray-500 mt-0.5">Overdue SLA</p>
+            <p className="text-4xl font-semibold tracking-tight text-[#0f1115]">{stats.overdueSLA}</p>
+            <p className="text-xs text-gray-500 mt-1">Overdue SLA</p>
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-gray-100 p-4 flex items-center gap-4">
-          <div className="w-10 h-10 rounded-xl bg-purple-100 flex items-center justify-center shrink-0">
-            <Shield size={18} className="text-purple-600" />
+        <div className="bg-white rounded-3xl border border-gray-100 p-6 flex items-center gap-5">
+          <div className="w-12 h-12 rounded-2xl bg-purple-50 flex items-center justify-center shrink-0">
+            <Shield size={20} className="text-purple-500" />
           </div>
           <div>
-            <p className="text-2xl font-bold text-gray-900">{stats.needsReview}</p>
-            <p className="text-xs text-gray-500 mt-0.5">Need human review</p>
+            <p className="text-4xl font-semibold tracking-tight text-[#0f1115]">{stats.needsReview}</p>
+            <p className="text-xs text-gray-500 mt-1">Need human review</p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
 
         {/* Urgent items */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-gray-100 p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-gray-800">Urgent — High &amp; Critical</h3>
+        <div className="lg:col-span-2 bg-white rounded-3xl border border-gray-100 p-6">
+          <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] uppercase tracking-[0.18em] bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
+                Urgent
+              </span>
+              <h3 className="text-sm font-semibold text-gray-800">High &amp; Critical</h3>
+            </div>
             <button
               onClick={() => navigate('/queue')}
-              className="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+              className="text-xs text-blue-500 hover:underline flex items-center gap-1"
             >
               View all <ArrowRight size={11} />
             </button>
           </div>
           {urgent.length === 0 ? (
-            <p className="text-xs text-gray-400 text-center py-6">No urgent items right now.</p>
+            <p className="text-xs text-gray-400 text-center py-10">No urgent items right now.</p>
           ) : (
-            <div className="space-y-2">
+            <div className="space-y-3">
               {urgent.map(item => (
                 <div
                   key={item.tracking_id}
                   onClick={() => navigate(`/queue/${item.tracking_id}`)}
-                  className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-xl cursor-pointer hover:bg-indigo-50/50 transition"
+                  className="flex items-center gap-4 px-4 py-4 bg-gray-50 rounded-2xl cursor-pointer hover:bg-blue-50/50 transition"
                 >
-                  <span className="font-mono text-xs font-semibold text-indigo-600 shrink-0">
+                  <span className="font-mono text-xs font-semibold text-blue-500 shrink-0">
                     {item.tracking_id}
                   </span>
-                  <p className="text-xs text-gray-700 flex-1 truncate">{item.summary ?? '—'}</p>
+                  <p className="text-sm text-gray-700 flex-1 truncate">{item.summary ?? '—'}</p>
                   <div className="flex items-center gap-2 shrink-0">
                     <PriorityBadge priority={item.priority} />
                     <SLATimer sla_due_at={item.sla_due_at} />
@@ -223,21 +234,26 @@ export default function Overview() {
         </div>
 
         {/* Category breakdown */}
-        <div className="bg-white rounded-2xl border border-gray-100 p-5">
-          <h3 className="text-sm font-semibold text-gray-800 mb-4">By Category</h3>
+        <div className="bg-white rounded-3xl border border-gray-100 p-6">
+          <div className="flex items-center gap-2 mb-5">
+            <span className="text-[11px] uppercase tracking-[0.18em] bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full">
+              Breakdown
+            </span>
+            <h3 className="text-sm font-semibold text-gray-800">By Category</h3>
+          </div>
           {topCategories.length === 0 ? (
-            <p className="text-xs text-gray-400 text-center py-6">No data yet.</p>
+            <p className="text-xs text-gray-400 text-center py-10">No data yet.</p>
           ) : (
-            <div className="space-y-2.5">
+            <div className="space-y-4">
               {topCategories.map(([cat, count]) => (
                 <div key={cat}>
-                  <div className="flex justify-between text-xs text-gray-600 mb-1">
+                  <div className="flex justify-between text-xs text-gray-600 mb-1.5">
                     <span>{CATEGORY_LABELS[cat as keyof typeof CATEGORY_LABELS] ?? cat}</span>
-                    <span className="font-semibold">{count}</span>
+                    <span className="font-semibold text-gray-900">{count}</span>
                   </div>
-                  <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-500 rounded-full transition-all"
+                      className="h-full bg-blue-500 rounded-full transition-all"
                       style={{ width: `${Math.round((count / stats.total) * 100)}%` }}
                     />
                   </div>
@@ -250,23 +266,28 @@ export default function Overview() {
 
       {/* Flagged for review */}
       {flagged.length > 0 && (
-        <div className="bg-white rounded-2xl border border-orange-100 p-5">
-          <div className="flex items-center gap-2 mb-4">
+        <div className="bg-white rounded-3xl border border-orange-100 p-6">
+          <div className="flex items-center gap-2 mb-5">
             <AlertTriangle size={15} className="text-orange-500" />
-            <h3 className="text-sm font-semibold text-gray-800">Needs Human Review</h3>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] uppercase tracking-[0.18em] bg-orange-50 text-orange-600 px-3 py-1.5 rounded-full">
+                Review Required
+              </span>
+              <h3 className="text-sm font-semibold text-gray-800">Needs Human Review</h3>
+            </div>
             <span className="ml-auto text-xs text-gray-400">{flagged.length} items</span>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             {flagged.map(item => (
               <div
                 key={item.tracking_id}
                 onClick={() => navigate(`/queue/${item.tracking_id}`)}
-                className="flex items-center gap-3 px-4 py-3 bg-orange-50/50 rounded-xl cursor-pointer hover:bg-orange-50 transition"
+                className="flex items-center gap-4 px-4 py-4 bg-orange-50/50 rounded-2xl cursor-pointer hover:bg-orange-50 transition"
               >
-                <span className="font-mono text-xs font-semibold text-indigo-600 shrink-0">
+                <span className="font-mono text-xs font-semibold text-blue-500 shrink-0">
                   {item.tracking_id}
                 </span>
-                <p className="text-xs text-gray-700 flex-1 truncate">{item.summary ?? '—'}</p>
+                <p className="text-sm text-gray-700 flex-1 truncate">{item.summary ?? '—'}</p>
                 <div className="flex items-center gap-2 shrink-0">
                   <StatusBadge status={item.status} />
                   <PriorityBadge priority={item.priority} />
@@ -291,13 +312,13 @@ function StatCard({
   alert?: boolean
 }) {
   return (
-    <div className={`bg-white rounded-2xl border p-5 ${alert && value > 0 ? 'border-red-200' : 'border-gray-100'}`}>
-      <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center mb-3`}>
+    <div className={`bg-white rounded-3xl border p-6 ${alert && value > 0 ? 'border-red-200' : 'border-gray-100'} hover:shadow-lg hover:shadow-gray-900/5 transition-shadow`}>
+      <div className={`w-12 h-12 rounded-2xl ${iconBg} flex items-center justify-center mb-4`}>
         {icon}
       </div>
-      <p className="text-2xl font-bold text-gray-900">{value}</p>
-      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
-      {sub && <p className="text-[11px] text-gray-400 mt-0.5">{sub}</p>}
+      <p className="text-4xl font-semibold tracking-tight text-[#0f1115]">{value}</p>
+      <p className="text-xs text-gray-500 mt-1">{label}</p>
+      {sub && <p className="text-[11px] text-gray-400 mt-1">{sub}</p>}
     </div>
   )
 }

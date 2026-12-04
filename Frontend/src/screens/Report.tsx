@@ -323,7 +323,7 @@ export default function Report({ onBack, onTrack }: ReportProps) {
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         {error && <ErrorBanner message={error} />}
 
-        <div className="card p-5 sm:p-6">
+        <div id="tour-describe" className="card p-5 sm:p-6">
           <label htmlFor="description" className="block text-sm font-bold text-slate-900">
             {t('report.descriptionLabel')} <span className="text-error-600">*</span>
           </label>
@@ -340,7 +340,7 @@ export default function Report({ onBack, onTrack }: ReportProps) {
           <p className="mt-2 text-right text-xs text-slate-400">{description.length}/2000</p>
         </div>
 
-        <div className="card p-5 sm:p-6">
+        <div id="tour-photo" className="card p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <label className="block text-sm font-bold text-slate-900">{t('report.photoLabel')}</label>
@@ -398,7 +398,7 @@ export default function Report({ onBack, onTrack }: ReportProps) {
           )}
         </div>
 
-        <div className="card p-5 sm:p-6">
+        <div id="tour-voice" className="card p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <label className="block text-sm font-bold text-slate-900">{t('report.voiceLabel')}</label>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hire or Fire — CivicSahayak</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115;--txt:#fff;--yellow:#ffd54a;--purple:#6d28d9;--lime:#a3e635;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);
+      min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    }
+    a{color:var(--lime);text-decoration:none;}
+    header{
+      width:100%;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;
+      background:#111;gap:2rem;flex-wrap:wrap;
+    }
+    header h1{
+      font-size:1.5rem;font-weight:600;
+    }
+    header h1 i{font-family:'Instrument Serif',serif;font-style:italic;}
+    #record{font-size:.9rem;}
+    #difficulty select{background:#222;color:#fff;border:none;padding:.3rem .6rem;}
+    .meter{
+      width:90%;max-width:400px;margin:1rem 0;position:relative;height:1.6rem;background:#222;border-radius:.8rem;overflow:hidden;
+    }
+    .meter .bar{
+      height:100%;background:var(--yellow);width:0%;transition:width .3s;
+    }
+    #pat-meter .bar{background:linear-gradient(90deg,var(--purple),var(--lime));}
+    .meter .num{
+      position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font-size:.9rem;
+    }
+    .stage{
+      width:100%;max-width:800px;display:flex;justify-content:space-around;align-items:flex-end;gap:2rem;margin:1rem 0;
+      flex-wrap:wrap;
+    }
+    .character{
+      width:120px;height:150px;position:relative;display:flex;flex-direction:column;align-items:center;
+    }
+    #redtape,.babu{
+      width:100px;height:100px;background:#555;border-radius:50%;position:relative;
+    }
+    #redtape::before,.babu::before{
+      content:'';position:absolute;top:30%;left:25%;width:20%;height:20%;background:#fff;border-radius:50%;
+    }
+    .babu::after{
+      content:'';position:absolute;bottom:20%;left:45%;width:10%;height:10%;background:var(--yellow);border-radius:50%;
+    }
+    .mood-confident .babu{background:#444;}
+    .mood-nervous .babu{animation:shake 0.8s infinite;}
+    .mood-panicking .babu{animation:shake 0.2s infinite;}
+    .bounce{animation:bounce .6s;}
+    #babu-mood{margin-top:.5rem;font-weight:600;}
+    .card{
+      width:90%;max-width:500px;background:#111;padding:1rem 1.5rem;border-radius:.8rem;margin:1rem 0;
+    }
+    #question{font-size:1.2rem;margin-bottom:.5rem;}
+    #retort{font-size:1rem;color:var(--lime);font-style:italic;}
+    #replies{display:flex;flex-direction:column;gap:.5rem;width:90%;max-width:500px;}
+    .reply{
+      background:rgba(255,255,255,.1);border:none;color:#fff;padding:.8rem;border-radius:1rem;
+      font-family:inherit;cursor:pointer;transition:transform .2s;
+    }
+    .reply:hover{transform:translateY(-2px);}
+    #timer{
+      width:90%;max-width:500px;height:1rem;background:#222;border-radius:.5rem;overflow:hidden;margin:1rem 0;
+    }
+    #timer-bar{height:100%;background:var(--lime);width:100%;transition:width .1s linear;}
+    #timer-num{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:.8rem;}
+    #combo{
+      position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:2rem;color:var(--lime);font-weight:800;
+      opacity:0;pointer-events:none;
+    }
+    .show{display:flex!important;}
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.95);color:#fff;flex-direction:column;justify-content:center;align-items:center;
+      text-align:center;padding:2rem;gap:1.5rem;display:none;
+    }
+    .overlay button{
+      background:var(--lime);color:#000;padding:.6rem 1.2rem;border:none;border-radius:.5rem;font-weight:600;cursor:pointer;
+    }
+    #win-screen .confetti{
+      position:absolute;width:8px;height:8px;background:var(--lime);animation:confetti 2s linear infinite;
+    }
+    #lose-screen .stamp{
+      font-size:4rem;color:#f00;transform:rotate(-15deg);opacity:.8;
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0);}
+      25%{transform:translateX(-2px);}
+      75%{transform:translateX(2px);}
+    }
+    @keyframes flash{
+      0%,100%{background:inherit;}
+      50%{background:#fff;}
+    }
+    @keyframes bounce{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+    }
+    @keyframes confetti{
+      0%{transform:translateY(-100vh) rotate(0deg);}
+      100%{transform:translateY(100vh) rotate(360deg);}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .mood-nervous .babu,.mood-panicking .babu{animation:none;}
+    }
+  </style>
+  <script src="/era.js"></script>
+  </head>
+<body>
+  <header>
+    <a href="/">← Back to CivicSahayak</a>
+    <h1>Hire or Fire — <i>Showdown</i></h1>
+    <div id="record">Record: W 0 · L 0</div>
+    <div id="difficulty">
+      <select>
+        <option value="easy">easy</option>
+        <option value="normal" selected>normal</option>
+        <option value="hard">hard</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="meter" id="conf-meter">
+    <div class="bar" id="conf-bar"></div>
+    <div class="num" id="conf-num">0%</div>
+  </div>
+  <div class="meter" id="pat-meter">
+    <div class="bar" id="pat-bar"></div>
+    <div class="num" id="pat-num">0%</div>
+  </div>
+
+  <section class="stage">
+    <div class="character">
+      <div id="redtape"></div>
+      <div>Inspector Redtape</div>
+    </div>
+    <div class="character">
+      <div class="babu" id="babu"></div>
+      <div id="babu-mood">neutral</div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div id="question">…</div>
+    <div id="retort">…</div>
+  </div>
+
+  <div id="replies"></div>
+
+  <div id="timer"><div id="timer-bar"></div></div>
+  <div id="timer-num">10s</div>
+
+  <div id="combo">COMBO x2!</div>
+
+  <div id="start-screen" class="overlay show">
+    <h2>Babu-bot walks into ComplainKart's office for an interview…</h2>
+    <p>Answer 3 questions. Choose witty, safe or cringe replies. 10 seconds each. Chain witty answers for a combo!</p>
+    <button id="start-btn">Start Interview</button>
+  </div>
+
+  <div id="win-screen" class="overlay">
+    <h2>YOU'RE HIRED!</h2>
+    <div class="confetti" style="left:20%;animation-delay:0s;"></div>
+    <div class="confetti" style="left:40%;animation-delay:.3s;"></div>
+    <div class="confetti" style="left:60%;animation-delay:.6s;"></div>
+    <div class="confetti" style="left:80%;animation-delay:.9s;"></div>
+    <p>Employee of the Month badge unlocked on the main site!</p>
+    <button class="rematch">Rematch</button>
+  </div>
+
+  <div id="lose-screen" class="overlay">
+    <h2>We'll get back to you…</h2>
+    <div class="stamp">REJECTED</div>
+    <button class="rematch">Rematch</button>
+  </div>
+
+  <script src="/interview-questions.js"></script>
+  <script src="/interview.js"></script>
+<script src="/tour.js" defer></script>
+</body>
+</html>
