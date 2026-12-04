@@ -57,6 +57,7 @@
 #tk-banner .tk-bubble,#tk-banner .tk-bubble *{color:#1e0b3d!important;background-clip:padding-box}
 #tk-banner .tk-bubble small{color:#7c3aed!important;text-transform:uppercase}
 #tk-banner .tk-pill{color:#1e0b3d!important;text-transform:uppercase}
+#tk-banner .tk-drop{background:#fff!important;color:#6d28d9!important;margin-left:4px}
 #tk-cage{position:fixed;pointer-events:none;box-sizing:border-box;z-index:2147483150;border-radius:18px;
   background:repeating-linear-gradient(90deg,transparent 0 13px,#3b4049 13px 15px,#9ca3af 15px 16px,#2a2e36 16px 19px);
   border:6px solid #2a2e36;box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.45);animation:tk-drop .45s cubic-bezier(.3,1.4,.5,1) both}
@@ -126,7 +127,7 @@
         <div class="tk-inner">
         <div class="tk-logo">
           <div class="tk-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1e0b3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 8H6"/></svg></div>
-          <div><div class="tk-brand">Complain<b>Kart</b></div><span class="tk-pill">Under new management</span></div>
+          <div><div class="tk-brand">Complain<b>Kart</b></div><span class="tk-pill">Under new management</span> <span class="tk-pill tk-drop">Drop 6 · Hostile takeover</span></div>
         </div>
         <div>
           <div class="tk-head">Don't worry, we fixed it.</div>
