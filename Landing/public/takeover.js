@@ -21,14 +21,52 @@
 @keyframes tk-slideUp{0%{top:0}100%{top:-100%}}
 .tk-shake,.tk-tilt,.tk-crack,.tk-fall{animation-fill-mode:both}
 .tk-rev{animation-direction:reverse!important;animation-delay:0s!important;animation-duration:1s!important}
-#tk-banner{position:fixed;top:-100%;left:0;width:100%;z-index:2147483100;background:#6d28d9;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:1rem;box-sizing:border-box;font-family:sans-serif;animation:tk-slideDown 0.8s forwards}
-#tk-banner.tk-up{animation:tk-slideUp 0.6s forwards}
-#tk-banner .brand{font-size:2rem;font-weight:bold}
-#tk-banner .tagline{font-size:1rem;margin-top:.3rem}
-#tk-banner .mascot{position:relative;width:60px;height:60px;background:#7e22ce}
-#tk-banner .mascot::after{content:"";position:absolute;top:10px;left:10px;width:40px;height:40px;background:#a3e635;border-radius:50%}
-#tk-bolt{width:10px;height:10px;background:#a3e635;border-radius:50%;cursor:pointer;position:absolute;right:1rem;bottom:1rem}
-#tk-cage{position:fixed;pointer-events:none;box-sizing:border-box;background:repeating-linear-gradient(90deg,#a3e635 0 4px,transparent 4px 18px);border:4px solid #a3e635;z-index:2147483100}
+#tk-banner{position:fixed;top:-100%;left:0;width:100%;z-index:2147483100;color:#fff;font-family:Inter,system-ui,sans-serif;animation:tk-slideDown .8s cubic-bezier(.2,.9,.3,1.2) forwards;background:radial-gradient(120% 140% at 0% 0%,#7c3aed 0%,#6d28d9 30%,#3b0f7a 70%,#1e0b3d 100%);box-shadow:0 20px 60px rgba(30,11,61,.55);border-bottom:2px solid #a3e635}
+#tk-banner.tk-up{animation:tk-slideUp .6s ease-in forwards}
+#tk-banner .tk-inner{max-width:1180px;margin:0 auto;padding:18px 28px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+#tk-banner .tk-logo{display:flex;align-items:center;gap:12px}
+#tk-banner .tk-mark{width:48px;height:48px;border-radius:14px;background:#a3e635;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(163,230,53,.18),0 8px 24px rgba(163,230,53,.35)}
+#tk-banner .tk-brand{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+#tk-banner .tk-brand b{color:#a3e635}
+#tk-banner .tk-pill{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1e0b3d;background:#a3e635;padding:3px 9px;border-radius:999px}
+#tk-banner .tk-head{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+#tk-banner .tk-tag{margin-top:6px;font-size:14px;color:rgba(255,255,255,.75)}
+#tk-banner .tk-bar{margin-top:10px;height:6px;width:min(420px,100%);border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+#tk-banner .tk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a3e635,#d9f99d);animation:tk-fill 6s ease-out forwards}
+#tk-banner .tk-small{margin-top:4px;font-size:11px;color:rgba(255,255,255,.55)}
+#tk-banner .tk-insp{display:flex;align-items:center;gap:14px}
+#tk-banner .tk-bubble{position:relative;max-width:230px;background:#fff;color:#1e0b3d;font-size:13px;font-weight:600;line-height:1.35;padding:10px 14px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#tk-banner .tk-bubble:after{content:"";position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left-color:#fff;border-right:0}
+#tk-banner .tk-bubble small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:2px}
+.tk-redtape{position:relative;width:64px;height:76px;flex:none}
+.tk-redtape .hat{position:absolute;left:10px;top:0;width:44px;height:16px;background:#111;border-radius:22px 22px 4px 4px}
+.tk-redtape .hat:after{content:"";position:absolute;left:-8px;bottom:-4px;width:60px;height:6px;background:#111;border-radius:6px}
+.tk-redtape .head{position:absolute;left:4px;top:18px;width:56px;height:50px;border-radius:14px;background:linear-gradient(160deg,#8b5cf6,#5b21b6);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35)}
+.tk-redtape .eye{position:absolute;top:16px;width:9px;height:9px;border-radius:50%;background:#fff}
+.tk-redtape .eye.l{left:12px}.tk-redtape .eye.r{right:12px;box-shadow:0 0 0 3px #a3e635}
+.tk-redtape .stache{position:absolute;left:14px;top:32px;width:28px;height:7px;background:#111;border-radius:0 0 14px 14px}
+.tk-redtape .tie{position:absolute;left:26px;top:66px;width:12px;height:10px;background:#a3e635;clip-path:polygon(0 0,100% 0,50% 100%)}
+#tk-bolt{position:absolute;right:14px;bottom:10px;width:12px;height:12px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 35%,#e5e7eb,#6b7280);box-shadow:0 0 0 2px rgba(0,0,0,.3)}
+#tk-bolt:after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#374151;transform:rotate(-30deg)}
+@keyframes tk-fill{to{width:87%}}
+#tk-banner,#tk-banner *{font-family:Inter,system-ui,sans-serif!important;text-shadow:none!important;text-transform:none}
+#tk-banner .tk-brand,#tk-banner .tk-head{color:#fff!important}
+#tk-banner .tk-brand b{color:#a3e635!important}
+#tk-banner .tk-tag{color:rgba(255,255,255,.75)!important}
+#tk-banner .tk-small{color:rgba(255,255,255,.55)!important}
+#tk-banner .tk-bubble,#tk-banner .tk-bubble *{color:#1e0b3d!important;background-clip:padding-box}
+#tk-banner .tk-bubble small{color:#7c3aed!important;text-transform:uppercase}
+#tk-banner .tk-pill{color:#1e0b3d!important;text-transform:uppercase}
+#tk-cage{position:fixed;pointer-events:none;box-sizing:border-box;z-index:2147483150;border-radius:18px;
+  background:repeating-linear-gradient(90deg,transparent 0 13px,#3b4049 13px 15px,#9ca3af 15px 16px,#2a2e36 16px 19px);
+  border:6px solid #2a2e36;box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.45);animation:tk-drop .45s cubic-bezier(.3,1.4,.5,1) both}
+#tk-cage:before,#tk-cage:after{content:"";position:absolute;left:-6px;right:-6px;height:8px;background:linear-gradient(#4b5563,#1f2328);border-radius:4px}
+#tk-cage:before{top:28%}#tk-cage:after{bottom:-6px}
+#tk-cage .tk-lock{position:absolute;right:10px;top:22%;width:26px;height:20px;border-radius:5px;background:linear-gradient(#ffd54a,#e0a800);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+#tk-cage .tk-lock:before{content:"";position:absolute;left:5px;top:-12px;width:10px;height:12px;border:3px solid #9ca3af;border-bottom:0;border-radius:8px 8px 0 0}
+#tk-cage .tk-lock:after{content:"";position:absolute;left:11px;top:7px;width:4px;height:6px;background:#3b2f00;border-radius:2px}
+#tk-cage .tk-tagline{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#1e0b3d;background:#a3e635;padding:3px 8px;border-radius:99px}
+@keyframes tk-drop{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
 `;
   document.head.appendChild(style);
 
@@ -85,13 +123,23 @@
       const banner = document.createElement('div');
       banner.id = 'tk-banner';
       banner.innerHTML = `
-        <div>
-          <div class="brand">ComplainKart</div>
-          <div class="headline">Don't worry, we fixed it.</div>
-          <div class="tagline">ComplainKart: because Babu-bot couldn't file a form if it was stapled to him.</div>
+        <div class="tk-inner">
+        <div class="tk-logo">
+          <div class="tk-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1e0b3d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21.5 8H6"/></svg></div>
+          <div><div class="tk-brand">Complain<b>Kart</b></div><span class="tk-pill">Under new management</span></div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px"><div class="mascot"></div><div style="background:#a3e635;color:#1a1033;padding:8px 12px;border-radius:12px;font-weight:600;font-size:.9rem">Inspector Redtape: "Your robot is in our custody now."</div></div>
-        <div id="tk-bolt" title="loose bolt"></div>
+        <div>
+          <div class="tk-head">Don't worry, we fixed it.</div>
+          <div class="tk-tag">ComplainKart: because Babu-bot couldn't file a form if it was stapled to him.</div>
+          <div class="tk-bar"><i></i></div>
+          <div class="tk-small">Rebranding your city… complaints now ship in 7–10 business years.</div>
+        </div>
+        <div class="tk-insp">
+          <div class="tk-bubble"><small>Inspector Redtape</small>Your robot is in our custody now. Please hold.</div>
+          <div class="tk-redtape"><div class="hat"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="stache"></div></div><div class="tie"></div></div>
+        </div>
+        </div>
+        <div id="tk-bolt" title="loose bolt" role="button" aria-label="Loose bolt"></div>
       `;
       document.body.appendChild(banner);
       banner.addEventListener('click', e => {
@@ -103,11 +151,11 @@
         const r = b.root.getBoundingClientRect();
         const cage = document.createElement('div');
         cage.id = 'tk-cage';
-        cage.style.left = `${r.left - 10}px`;
-        cage.style.top = `${r.top - 10}px`;
-        cage.style.width = `${r.width + 20}px`;
-        cage.style.height = `${r.height + 20}px`;
-        cage.innerHTML = `<div style="position:absolute;right:4px;top:-24px;font-size:1.5rem;">🔒</div>`;
+        cage.style.left = `${r.left - 12}px`;
+        cage.style.top = `${r.top - 12}px`;
+        cage.style.width = `${r.width + 24}px`;
+        cage.style.height = `${r.height + 24}px`;
+        cage.innerHTML = '<div class="tk-lock"></div>';
         document.body.appendChild(cage);
         window.__bbCaged = true;
         b.setMood('scared');
