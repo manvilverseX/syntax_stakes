@@ -6,7 +6,7 @@ export default function LanguageSelector() {
   const { locale, changeLanguage } = useI18n();
 
   return (
-    <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 p-1 ring-1 ring-slate-200/80">
+    <div id="tour-lang" className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 p-1 ring-1 ring-slate-200/80">
       <Globe className="ml-1.5 shrink-0 text-slate-400" size={16} />
       {SUPPORTED_LANGUAGES.map((lang) => (
         <button

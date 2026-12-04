@@ -1,10 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
 @import "tailwindcss";
 
+/* Re-map the indigo scale to the CivicSahayak ink palette so every page picks it up. */
+@theme {
+  --color-indigo-50: #F4F5F7;
+  --color-indigo-100: #E9EBEF;
+  --color-indigo-200: #D3D7DE;
+  --color-indigo-300: #A8AFBB;
+  --color-indigo-400: #6B7280;
+  --color-indigo-500: #3B4049;
+  --color-indigo-600: #0F1115;
+  --color-indigo-700: #2A2E36;
+  --color-indigo-800: #0B0C0F;
+  --color-indigo-900: #08090B;
+}
+
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
 :root {
-  --primary: #4F46E5;
-  --primary-dark: #3730A3;
-  --primary-light: #EEF2FF;
+  --primary: #0F1115;
+  --primary-dark: #2A2E36;
+  --primary-light: #F4F5F7;
   --bg: #F8F9FB;
 }
 
@@ -31,3 +49,16 @@ body {
   background: #CBD5E1;
   border-radius: 3px;
 }
+
+/* Shared design language (matches the landing page): softer corners, editorial headings, fluid hovers. */
+h1, h2, h3 { letter-spacing: -0.025em; font-weight: 600; }
+.rounded-lg { border-radius: 0.9rem; }
+.rounded-xl { border-radius: 1.25rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.shadow-sm, .shadow { box-shadow: 0 1px 2px rgba(15,17,21,.04), 0 8px 24px -12px rgba(15,17,21,.12); }
+button, a, input, select, textarea, [class*="rounded"] { transition: background-color .2s ease, border-color .2s ease, box-shadow .25s ease, transform .2s ease, color .2s ease; }
+button:not(:disabled):active { transform: scale(.98); }
+input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,.25); }
+main > * { animation: page-in .45s ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main > * { animation: none; } }

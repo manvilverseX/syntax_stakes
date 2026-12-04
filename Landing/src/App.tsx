@@ -1,302 +1,305 @@
 import { useState } from 'react'
 import {
-  BrainCircuit,
-  FileText,
-  ShieldCheck,
-  Clock,
-  BarChart3,
-  Bell,
+  ArrowLeft,
   ArrowRight,
-  CheckCircle2,
-  Users,
-  Landmark,
+  LogIn,
+  Droplets,
+  Construction,
+  Trash2,
+  Zap,
+  Lightbulb,
+  Waves,
+  Trees,
   Sparkles,
+  Mic,
 } from 'lucide-react'
 import AuthScreen from './AuthScreen'
 import type { Role } from './types'
 
 type Screen = 'home' | 'auth'
 
+// The 8 routable departments (the 9th, "other", goes to a human).
+const CATEGORIES = [
+  { name: 'Roads', icon: Construction, example: 'Pothole outside the bus stop has been growing for weeks.', tint: 'from-amber-500 to-orange-700' },
+  { name: 'Water Supply', icon: Droplets, example: 'No water in our lane since Monday morning.', tint: 'from-sky-500 to-blue-800' },
+  { name: 'Streetlights', icon: Lightbulb, example: 'Three lights on the main road are out after 9 pm.', tint: 'from-yellow-400 to-amber-700' },
+  { name: 'Garbage', icon: Trash2, example: 'Bins near the market have not been cleared in days.', tint: 'from-emerald-500 to-teal-800' },
+  { name: 'Drainage', icon: Waves, example: 'Drain overflows onto the road every time it rains.', tint: 'from-cyan-500 to-slate-800' },
+  { name: 'Electricity', icon: Zap, example: 'Loose wire hanging from the pole near the school.', tint: 'from-violet-500 to-indigo-800' },
+  { name: 'Parks', icon: Trees, example: 'Broken swings and no lighting in the ward park.', tint: 'from-lime-500 to-green-800' },
+  { name: 'Sanitation', icon: Sparkles, example: 'Public toilet near the station is locked and unclean.', tint: 'from-rose-500 to-pink-800' },
+]
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('home')
   const [authRole, setAuthRole] = useState<Role>('citizen')
+  const [active, setActive] = useState(2)
 
-  function goToAuth(role: Role) {
-    setAuthRole(role)
-    setScreen('auth')
+  // Hackathon demo: sign judges straight in as a demo account (no form).
+  // Falls back to the normal login screen if the demo login ever fails.
+  async function goToAuth(role: Role) {
+    const demo = role === 'officer'
+      ? { email: 'officer@demo.civic', password: 'demo-officer-2026' }
+      : { email: 'citizen@demo.civic', password: 'demo-citizen-2026' }
+    try {
+      const res = await fetch('/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(demo),
+      })
+      if (!res.ok) throw new Error('demo login failed')
+      const data = await res.json()
+      localStorage.setItem('grievance_token', data.access_token)
+      localStorage.setItem('grievance_role', data.account.role)
+      window.location.href = role === 'officer' ? '/officer/' : '/citizen/'
+    } catch {
+      setAuthRole(role)
+      setScreen('auth')
+    }
   }
 
   if (screen === 'auth') {
     return <AuthScreen initialRole={authRole} onBack={() => setScreen('home')} />
   }
 
+  const n = CATEGORIES.length
+  const step = (d: number) => setActive((a) => (a + d + n) % n)
+
   return (
-    <div className="min-h-screen bg-[#F8F9FB] font-['Inter',sans-serif]">
-      {/* ── Navbar ── */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
-              <BrainCircuit size={18} className="text-white" />
-            </div>
-            <span className="font-bold text-gray-900 text-lg tracking-tight">
-              CivicSahayak
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => goToAuth('citizen')}
-              className="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors px-3 py-1.5"
-            >
-              Submit Grievance
-            </button>
-            <button
-              onClick={() => goToAuth('officer')}
-              className="text-sm font-medium bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
-            >
-              Officer Login
-            </button>
-          </div>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-white text-[#0f1115]">
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-        <div className="absolute -top-32 -right-32 w-[500px] h-[500px] bg-indigo-100 rounded-full blur-3xl opacity-50 pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] bg-violet-100 rounded-full blur-3xl opacity-40 pointer-events-none" />
+      <header className="relative h-[92vh] min-h-[600px] max-h-[860px] overflow-hidden">
+        <img
+          src="/city.jpg"
+          alt="Mumbai skyline at dusk, reflected in a lake"
+          className="absolute inset-0 w-full h-full object-cover object-[center_60%]"
+        />
+        <div data-img className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
 
-        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-24 text-center">
-          <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1.5 rounded-full mb-6">
-            <Sparkles size={13} />
-            AI-Powered Grievance Redressal System
+        <nav className="relative z-10 max-w-6xl mx-auto px-6 h-20 flex items-center justify-between text-white">
+          <span className="font-semibold tracking-tight">CivicSahayak</span>
+          <div className="hidden md:flex items-center gap-8 text-sm text-white/85">
+            <a href="#how" className="hover:text-white">How it works</a>
+            <a href="#categories" className="hover:text-white">Departments</a>
+            <a href="#about" className="hover:text-white">About</a>
+            <a href="/interview.html" className="hover:text-white">Hire or Fire</a>
+            <a href="/feedback.html" className="hover:text-white">Feedback</a>
           </div>
-
-          <h1 className="text-5xl font-extrabold text-gray-900 leading-tight max-w-3xl mx-auto mb-6">
-            Your grievances,{' '}
-            <span className="text-indigo-600">resolved faster</span> with AI
-          </h1>
-
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-            CivicSahayak automatically classifies, prioritizes, and routes your
-            complaint to the right department — cutting resolution time by up to
-            60%.
-          </p>
-
-          {/* ── CTA Cards ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
-            {/* Citizen card */}
-            <button
-              onClick={() => goToAuth('citizen')}
-              className="group relative bg-white border-2 border-indigo-100 hover:border-indigo-500 rounded-2xl p-7 text-left transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
-            >
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 group-hover:bg-indigo-600 flex items-center justify-center mb-4 transition-colors">
-                <Users size={24} className="text-indigo-600 group-hover:text-white transition-colors" />
-              </div>
-              <h2 className="text-xl font-bold text-gray-900 mb-1.5">
-                I'm a Citizen
-              </h2>
-              <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                Submit a new grievance or track an existing one. Get real-time
-                status updates via SMS or email.
-              </p>
-              <div className="flex items-center gap-1.5 text-indigo-600 font-semibold text-sm">
-                Go to Citizen Portal
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </div>
-            </button>
-
-            {/* Officer card */}
-            <button
-              onClick={() => goToAuth('officer')}
-              className="group relative bg-white border-2 border-gray-100 hover:border-indigo-500 rounded-2xl p-7 text-left transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5"
-            >
-              <div className="w-12 h-12 rounded-xl bg-gray-50 group-hover:bg-indigo-600 flex items-center justify-center mb-4 transition-colors">
-                <Landmark size={24} className="text-gray-600 group-hover:text-white transition-colors" />
-              </div>
-              <h2 className="text-xl font-bold text-gray-900 mb-1.5">
-                I'm an Officer
-              </h2>
-              <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-                Manage your queue, view AI insights, respond to grievances, and
-                track SLA compliance in one dashboard.
-              </p>
-              <div className="flex items-center gap-1.5 text-indigo-600 font-semibold text-sm">
-                Go to Officer Dashboard
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </div>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Stats strip ── */}
-      <section className="bg-indigo-600">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
-          {[
-            { value: '60%', label: 'Faster Resolution' },
-            { value: '24/7', label: 'AI Availability' },
-            { value: '99%', label: 'Routing Accuracy' },
-            { value: '<2 min', label: 'Avg. Intake Time' },
-          ].map(({ value, label }) => (
-            <div key={label}>
-              <div className="text-3xl font-extrabold text-white">{value}</div>
-              <div className="text-indigo-200 text-sm mt-1">{label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── How it works ── */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl font-bold text-gray-900 mb-3">
-            How CivicSahayak works
-          </h2>
-          <p className="text-gray-500 max-w-xl mx-auto">
-            From submission to resolution — every step is automated,
-            transparent, and trackable.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {[
-            {
-              icon: <FileText size={22} className="text-indigo-600" />,
-              step: '01',
-              title: 'Submit',
-              desc: 'Citizen submits a grievance in natural language — text, voice, or file attachment.',
-            },
-            {
-              icon: <BrainCircuit size={22} className="text-indigo-600" />,
-              step: '02',
-              title: 'AI Triage',
-              desc: 'Our LLM classifies the category, detects urgency, and routes it to the correct department instantly.',
-            },
-            {
-              icon: <CheckCircle2 size={22} className="text-indigo-600" />,
-              step: '03',
-              title: 'Resolve & Close',
-              desc: 'Officer reviews, acts, and closes. Citizen gets notified. SLA is enforced throughout.',
-            },
-          ].map(({ icon, step, title, desc }) => (
-            <div
-              key={step}
-              className="bg-white rounded-2xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div className="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center">
-                  {icon}
-                </div>
-                <span className="text-4xl font-black text-gray-100">{step}</span>
-              </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">{title}</h3>
-              <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Features grid ── */}
-      <section className="bg-white border-y border-gray-100">
-        <div className="max-w-6xl mx-auto px-6 py-20">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-gray-900 mb-3">
-              Built for both sides of the counter
-            </h2>
-            <p className="text-gray-500">
-              Features designed for citizens and officers alike.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                icon: <BrainCircuit size={20} className="text-indigo-600" />,
-                title: 'AI Classification',
-                desc: 'Automatically categorizes complaints into departments with 99% accuracy.',
-              },
-              {
-                icon: <Clock size={20} className="text-indigo-600" />,
-                title: 'SLA Enforcement',
-                desc: 'Every grievance has a deadline. Officers are alerted before breaches.',
-              },
-              {
-                icon: <Bell size={20} className="text-indigo-600" />,
-                title: 'Real-time Notifications',
-                desc: 'Citizens get SMS/email updates at every status change.',
-              },
-              {
-                icon: <BarChart3 size={20} className="text-indigo-600" />,
-                title: 'Analytics Dashboard',
-                desc: 'Officers see trends, bottlenecks, and resolution rates at a glance.',
-              },
-              {
-                icon: <ShieldCheck size={20} className="text-indigo-600" />,
-                title: 'Secure & Auditable',
-                desc: 'All actions are logged. Full audit trail for compliance.',
-              },
-              {
-                icon: <FileText size={20} className="text-indigo-600" />,
-                title: 'Multi-format Input',
-                desc: 'Accept grievances via text, PDF uploads, or structured forms.',
-              },
-            ].map(({ icon, title, desc }) => (
-              <div
-                key={title}
-                className="flex gap-4 p-5 rounded-xl border border-gray-100 hover:border-indigo-100 hover:bg-indigo-50/30 transition-all"
-              >
-                <div className="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0 mt-0.5">
-                  {icon}
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900 mb-1">{title}</h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Final CTA ── */}
-      <section className="max-w-6xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-3xl font-bold text-gray-900 mb-4">
-          Ready to get started?
-        </h2>
-        <p className="text-gray-500 mb-8 max-w-lg mx-auto">
-          Lodge your grievance in under 2 minutes, or log in as an officer to
-          manage your queue.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
-            onClick={() => goToAuth('citizen')}
-            className="inline-flex items-center justify-center gap-2 bg-indigo-600 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-200"
-          >
-            <Users size={18} />
-            Submit a Grievance
-          </button>
           <button
             onClick={() => goToAuth('officer')}
-            className="inline-flex items-center justify-center gap-2 bg-white text-gray-900 font-semibold px-7 py-3.5 rounded-xl border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50 transition-colors"
+            className="flex items-center gap-2 text-sm hover:opacity-80"
           >
-            <Landmark size={18} />
-            Officer Login
+            <span className="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center">
+              <LogIn size={15} />
+            </span>
+            Officer login
+          </button>
+        </nav>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-6 pt-20 text-center text-white">
+          <h1 className="text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.05]">
+            Your city, <span className="serif italic font-normal">heard.</span>
+            <br />
+            Report it once.
+          </h1>
+        </div>
+
+        <div className="absolute z-10 bottom-16 inset-x-0 px-6 text-center text-white">
+          <p className="max-w-md mx-auto text-white/90 text-sm sm:text-base leading-relaxed mb-6">
+            Type it, say it, or snap a photo — in English, Hindi or your own
+            language. Our AI sends it to the right department and tracks it
+            until it's fixed.
+          </p>
+          <button
+            data-runaway
+            onClick={() => goToAuth('citizen')}
+            className="bg-white text-[#0f1115] text-sm font-medium px-10 py-3.5 rounded-full hover:bg-white/90 transition shadow-lg"
+          >
+            Report an issue
           </button>
         </div>
+      </header>
+
+      {/* ── Departments carousel ── */}
+      <section id="categories" className="py-24 overflow-hidden">
+        <div className="text-center px-6">
+          <span className="inline-block text-[11px] uppercase tracking-[0.18em] bg-gray-100 text-gray-600 px-5 py-2 rounded-full">
+            Where it goes
+          </span>
+          <h2 className="mt-6 text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05]">
+            One complaint. <span className="serif italic font-normal">The right</span>
+            <br />
+            <span className="serif italic font-normal">department,</span> every time.
+          </h2>
+        </div>
+
+        <div className="relative mt-16 h-[380px] flex items-center justify-center">
+          {[-2, -1, 0, 1, 2].map((offset) => {
+            const c = CATEGORIES[(active + offset + n) % n]
+            const Icon = c.icon
+            const centre = offset === 0
+            return (
+              <div
+                key={c.name}
+                className="absolute transition-all duration-500 ease-out"
+                style={{
+                  transform: `translateX(${offset * 235}px) scale(${centre ? 1 : 0.86})`,
+                  zIndex: 10 - Math.abs(offset),
+                  opacity: Math.abs(offset) === 2 ? 0.85 : 1,
+                }}
+              >
+                <div
+                  className={`w-[230px] h-[340px] rounded-3xl p-5 flex flex-col text-white bg-gradient-to-br ${c.tint} shadow-xl ${centre ? 'ring-4 ring-white shadow-2xl' : ''}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                      <Icon size={22} />
+                    </span>
+                    <span className="text-[10px] uppercase tracking-wider bg-black/25 px-2.5 py-1 rounded-full">
+                      AI-routed
+                    </span>
+                  </div>
+                  <h3 className="mt-auto text-2xl font-semibold">{c.name}</h3>
+                  <p className="mt-2 text-sm text-white/85 leading-snug">"{c.example}"</p>
+                  <button
+                    onClick={() => goToAuth('citizen')}
+                    className="mt-5 bg-white text-[#0f1115] text-sm font-medium py-2.5 rounded-xl hover:bg-white/90"
+                  >
+                    Report
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+
+        <div className="mt-10 flex items-center justify-center gap-6">
+          <button
+            onClick={() => step(-1)}
+            aria-label="Previous department"
+            className="w-12 h-12 rounded-full border border-gray-200 text-gray-400 flex items-center justify-center hover:text-gray-900 hover:border-gray-400"
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <span className="text-sm font-medium">{CATEGORIES[active].name}</span>
+          <button
+            onClick={() => step(1)}
+            aria-label="Next department"
+            className="w-12 h-12 rounded-full border border-gray-900 flex items-center justify-center hover:bg-gray-900 hover:text-white"
+          >
+            <ArrowRight size={18} />
+          </button>
+        </div>
+      </section>
+
+      {/* ── About + bento ── */}
+      <section id="about" className="max-w-6xl mx-auto px-6 pb-20">
+        <div className="grid md:grid-cols-2 gap-6 items-start mb-10">
+          <span className="justify-self-start text-[11px] uppercase tracking-[0.18em] bg-gray-100 text-gray-600 px-5 py-2 rounded-full">
+            About CivicSahayak
+          </span>
+          <p className="text-lg leading-relaxed">
+            A complaint is more than a form — it's a street you walk every day.
+            From a pothole to a dark lane, every report reaches an officer who
+            can fix it, with a deadline attached.
+          </p>
+        </div>
+
+        <div id="how" className="grid md:grid-cols-3 gap-5">
+          {/* Dark card */}
+          <div className="bg-[#0f1115] text-white rounded-3xl p-6 flex flex-col min-h-[300px]">
+            <div className="flex items-center justify-between text-xs text-white/60">
+              <Mic size={18} className="text-white" />
+              <span className="flex items-center gap-2">
+                AI triage
+                <span className="w-9 h-5 rounded-full bg-blue-500 relative">
+                  <span className="absolute right-0.5 top-0.5 w-4 h-4 rounded-full bg-white" />
+                </span>
+              </span>
+            </div>
+            <p className="mt-6 text-lg leading-snug text-white/75">
+              Report in your own words and language.{' '}
+              <span className="text-white font-medium">
+                We work out the department, the urgency, and the deadline.
+              </span>
+            </p>
+            <button
+              onClick={() => goToAuth('citizen')}
+              className="mt-auto bg-white/10 hover:bg-white/20 rounded-2xl py-3.5 text-sm font-medium"
+            >
+              Citizen portal
+            </button>
+          </div>
+
+          {/* Photo card */}
+          <div className="relative rounded-3xl overflow-hidden min-h-[300px]">
+            <img
+              src="/city.jpg"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover object-[70%_50%] scale-150"
+            />
+            <span className="absolute top-4 inset-x-4 text-center bg-white/20 backdrop-blur-md text-white text-sm py-2.5 rounded-2xl">
+              Made for your ward
+            </span>
+          </div>
+
+          {/* Urgency card */}
+          <div className="bg-gray-50 rounded-3xl p-6 min-h-[300px] flex flex-col">
+            <div className="text-4xl font-semibold">9</div>
+            <div className="text-sm text-gray-500">civic categories</div>
+            <p className="mt-4 text-sm text-gray-500 leading-relaxed">
+              Every report also gets a priority, so urgent problems jump the
+              queue.
+            </p>
+            <div className="mt-auto space-y-2.5">
+              {[
+                ['Critical', 12],
+                ['High', 9],
+                ['Medium', 6],
+                ['Low', 3],
+              ].map(([label, dots]) => (
+                <div key={label} className="flex items-center gap-3 text-xs">
+                  <span className="w-16 text-gray-600">{label}</span>
+                  <span className="flex gap-1">
+                    {Array.from({ length: dots as number }).map((_, i) => (
+                      <span key={i} className="w-2 h-2 rounded-full bg-blue-500" />
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stats ── */}
+      <section className="max-w-6xl mx-auto px-6 pb-20">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          {[
+            ['93%', 'Right department'],
+            ['83.5%', 'Right priority'],
+            ['9', 'Civic categories'],
+            ['3', 'Ways to report: text, voice, photo'],
+          ].map(([value, label]) => (
+            <div key={label}>
+              <div className="text-4xl sm:text-5xl font-semibold tracking-tight">{value}</div>
+              <div className="mt-2 text-xs text-gray-500">{label}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-[11px] text-gray-400">
+          Accuracy measured on 200 test complaints the AI never saw during design.
+        </p>
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-gray-100 bg-white">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-400">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-indigo-600 flex items-center justify-center">
-              <BrainCircuit size={13} className="text-white" />
-            </div>
-            <span className="font-semibold text-gray-700">CivicSahayak</span>
-            <span>·</span>
-            <span>Smart India Hackathon 2026</span>
-          </div>
-          <span>Built with ❤️ for faster public service delivery</span>
+      <footer className="bg-[#0f1115] text-white/60 text-sm">
+        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <span className="text-white font-semibold">CivicSahayak</span>
+          <span>Track every issue from Reported to Fixed.</span>
+          <button onClick={() => goToAuth('officer')} className="hover:text-white">
+            Officer login →
+          </button>
         </div>
       </footer>
     </div>

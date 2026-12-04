@@ -41,17 +41,27 @@ export default function MyComplaints({ onBack, onTrack }: MyComplaintsProps) {
   }, [t]);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      {/* Back button */}
       <button
         onClick={onBack}
-        className="mb-6 flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-primary-600"
+        className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
       >
         <ArrowLeft size={16} />
         {t('myComplaints.back')}
       </button>
 
-      <h1 className="text-2xl font-bold text-slate-900">{t('myComplaints.title')}</h1>
-      <p className="mt-1 text-sm text-slate-500">{t('myComplaints.subtitle')}</p>
+      {/* Hero banner */}
+      <div className="relative mb-10 overflow-hidden rounded-3xl">
+        <img src="/city.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10" />
+        <div className="relative p-8 sm:p-12 text-white">
+          <h1 className="text-4xl font-semibold tracking-tight">
+            <span className="serif italic font-normal">{t('myComplaints.title')}</span>
+          </h1>
+          <p className="mt-2 text-lg text-gray-200">{t('myComplaints.subtitle')}</p>
+        </div>
+      </div>
 
       <div className="mt-6">
         {loading && (
@@ -63,7 +73,7 @@ export default function MyComplaints({ onBack, onTrack }: MyComplaintsProps) {
         {!loading && error && <ErrorBanner message={error} />}
 
         {!loading && !error && items.length === 0 && (
-          <div className="card flex flex-col items-center gap-2 py-12 text-center">
+          <div className="card flex flex-col items-center gap-2 rounded-3xl bg-white border border-gray-100 p-6 py-12 text-center transition-shadow hover:shadow-lg">
             <FileText className="text-slate-300" size={32} />
             <p className="text-sm font-medium text-slate-600">{t('myComplaints.empty')}</p>
             <p className="max-w-xs text-xs text-slate-400">{t('myComplaints.emptyHint')}</p>
@@ -71,12 +81,12 @@ export default function MyComplaints({ onBack, onTrack }: MyComplaintsProps) {
         )}
 
         {!loading && !error && items.length > 0 && (
-          <ul className="space-y-3">
+          <ul className="space-y-4">
             {items.map((item) => (
               <li key={item.tracking_id}>
                 <button
                   onClick={() => onTrack(item.tracking_id)}
-                  className="card flex w-full items-center justify-between gap-3 p-4 text-left transition-all hover:shadow-card-hover"
+                  className="card flex w-full items-center justify-between gap-4 rounded-3xl bg-white border border-gray-100 p-6 transition-all hover:shadow-lg"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">

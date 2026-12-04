@@ -12,24 +12,24 @@ export default function Header({ onNavigate }: HeaderProps) {
   const { t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 shadow-sm">
+    <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/90 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-600 shadow-md">
             <ShieldCheck className="text-white" size={20} />
           </div>
           <div>
-            <p className="text-base font-bold leading-tight text-slate-900">{t('header.brand')}</p>
-            <p className="text-[11px] font-medium leading-tight text-slate-400">
+            <p className="text-xl font-semibold leading-tight text-[#0f1115]">{t('header.brand')}</p>
+            <p className="text-[11px] font-medium leading-tight text-gray-500">
               {t('header.tagline')}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {onNavigate && isLoggedIn() && (
             <button
               onClick={() => onNavigate('my-complaints')}
-              className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary-600"
+              className="flex items-center gap-1.5 rounded-full bg-primary-600 px-4 py-1.5 text-sm font-medium text-white hover:bg-primary-700 transition"
             >
               <FileText size={16} />
               <span className="hidden sm:inline">{t('header.myComplaints')}</span>
