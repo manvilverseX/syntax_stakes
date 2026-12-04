@@ -3,6 +3,7 @@ Intake endpoints: where new grievances enter the system (web form,
 WhatsApp webhook — the latter added in a later step).
 """
 import logging
+import math
 from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
@@ -51,6 +52,8 @@ CATEGORY_TO_DEPARTMENT = {
 # Cosine distance threshold for treating two complaints as duplicates.
 # distance < 0.15  <=>  cosine similarity > 0.85
 DUPLICATE_DISTANCE_THRESHOLD = 0.15
+EARTH_RADIUS_METRES = 6_371_000.0
+DUPLICATE_MAX_DISTANCE_METRES = 200.0
 
 # Classification confidence below this means: the ticket still gets
 # created and routed normally, but needs_human_review is set to True so
@@ -86,11 +89,28 @@ def _safe_embed(text: str) -> Optional[list]:
         return None
 
 
-def _find_duplicate(db: Session, embedding: list, exclude_grievance_id: Optional[int] = None) -> Optional[Grievance]:
+def _haversine_metres(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    """Great-circle distance between two WGS-84 coordinates in metres."""
+    phi1 = math.radians(lat1)
+    phi2 = math.radians(lat2)
+    d_phi = math.radians(lat2 - lat1)
+    d_lambda = math.radians(lng2 - lng1)
+    a = math.sin(d_phi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2) ** 2
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
+    return EARTH_RADIUS_METRES * c
+
+
+def _find_duplicate(
+    db: Session,
+    embedding: list,
+    exclude_grievance_id: Optional[int] = None,
+    lat: Optional[float] = None,
+    lng: Optional[float] = None,
+) -> Optional[Grievance]:
     """
     Search complaint_vectors for the closest OPEN grievance by cosine
-    distance. Returns the matching Grievance if distance < threshold,
-    else None.
+    distance. Returns the matching Grievance if distance < threshold (and,
+    when both reports have lat/lng, they are within 200 metres), else None.
 
     `exclude_grievance_id` is for callers checking a grievance that already
     has its own row in complaint_vectors (e.g. the scheduler's vector-repair
@@ -104,15 +124,17 @@ def _find_duplicate(db: Session, embedding: list, exclude_grievance_id: Optional
         db.query(Grievance, distance_col)
         .join(ComplaintVector, ComplaintVector.grievance_id == Grievance.id)
         .filter(Grievance.status.in_(OPEN_STATUSES))
+        .filter(distance_col < DUPLICATE_DISTANCE_THRESHOLD)
     )
     if exclude_grievance_id is not None:
         query = query.filter(Grievance.id != exclude_grievance_id)
-    row = query.order_by(distance_col).first()
-    if row is None:
-        return None
+    rows = query.order_by(distance_col).limit(20).all()
 
-    grievance, distance = row
-    if distance is not None and distance < DUPLICATE_DISTANCE_THRESHOLD:
+    has_new_coords = lat is not None and lng is not None
+    for grievance, _distance in rows:
+        if has_new_coords and grievance.lat is not None and grievance.lng is not None:
+            if _haversine_metres(lat, lng, grievance.lat, grievance.lng) > DUPLICATE_MAX_DISTANCE_METRES:
+                continue
         return grievance
     return None
 
@@ -337,7 +359,7 @@ def _create_grievance(
     embedding = _safe_embed(description)
 
     if embedding is not None:
-        duplicate = _find_duplicate(db, embedding)
+        duplicate = _find_duplicate(db, embedding, lat=lat, lng=lng)
         if duplicate is not None:
             duplicate._merged = True  # transient flag, not persisted
             duplicate.report_count += 1
@@ -448,6 +470,7 @@ def _to_intake_response(grievance: Grievance, db: Session) -> IntakeResponse:
         dept = db.get(Department, grievance.department_id)
         department_name = dept.name if dept else None
 
+    is_merged = getattr(grievance, "_merged", False)
     return IntakeResponse(
         tracking_id=grievance.tracking_id,
         status=grievance.status,
@@ -455,7 +478,8 @@ def _to_intake_response(grievance: Grievance, db: Session) -> IntakeResponse:
         priority=grievance.priority,
         department=department_name,
         summary=grievance.description[:140],
-        merged=getattr(grievance, "_merged", False),
+        merged=is_merged,
+        merged_into=grievance.tracking_id if is_merged else None,
         split=getattr(grievance, "_split", False),
         subtask_tracking_ids=getattr(grievance, "_child_tracking_ids", []),
     )
