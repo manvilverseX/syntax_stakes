@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "scored": 1,
+    "total": 1,
+    "fallbacks": 0,
+    "errors": 0,
+    "category_accuracy": 1.0,
+    "priority_accuracy": 0.0,
+    "exact_accuracy": 0.0,
+    "mean_confidence_correct": null,
+    "mean_confidence_wrong": 0.82,
+    "confidently_wrong": 1,
+    "provider_mix": {
+      "gemini": 1
+    },
+    "mode": "raw",
+    "used_normalize": false,
+    "translated_count": null,
+    "direct_count": null
+  },
+  "rows": [
+    {
+      "text": "For the last four days water to our building (Sai Krupa Apartments, 3rd Cross, Vidyaranyapura) comes only about ten minutes in the morning and pressure is so low it never reaches the overhead tank, the buildings on either side are getting normal supply so something is wrong with our valve",
+      "normalized_text": null,
+      "detected_language": null,
+      "detected_script": null,
+      "took_translation_path": null,
+      "expected_category": "water_supply",
+      "expected_priority": "medium",
+      "got_category": "water_supply",
+      "got_priority": "high",
+      "category_ok": true,
+      "priority_ok": false,
+      "exact_ok": false,
+      "confidence": 0.82,
+      "source": "gemini",
+      "summary": "Water supply to Sai Krupa Apartments limited to 10 minutes with low pressure unable to reach overhead tank for 4 days.",
+      "location_text": "Sai Krupa Apartments, 3rd Cross, Vidyaranyapura",
+      "borderline": false,
+      "note": "PAIR 1A - piped drinking water pressure, one building, alternate arrangement still possible, so medium.",
+      "lang": "en",
+      "tags": [
+        "pair"
+      ]
+    }
+  ]
+}
