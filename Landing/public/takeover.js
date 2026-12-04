@@ -39,13 +39,13 @@
 #tk-banner .tk-bubble:after{content:"";position:absolute;right:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-left-color:#fff;border-right:0}
 #tk-banner .tk-bubble small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed;margin-bottom:2px}
 .tk-redtape{position:relative;width:64px;height:76px;flex:none}
-.tk-redtape .hat{position:absolute;left:10px;top:0;width:44px;height:16px;background:#111;border-radius:22px 22px 4px 4px}
-.tk-redtape .hat:after{content:"";position:absolute;left:-8px;bottom:-4px;width:60px;height:6px;background:#111;border-radius:6px}
-.tk-redtape .head{position:absolute;left:4px;top:18px;width:56px;height:50px;border-radius:14px;background:linear-gradient(160deg,#8b5cf6,#5b21b6);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35)}
+.tk-redtape .collar{position:absolute;left:-2px;top:46px;width:68px;height:30px;background:linear-gradient(#1e0b3d,#111);clip-path:polygon(0 0,22% 40%,50% 20%,78% 40%,100% 0,92% 100%,8% 100%)}
+.tk-redtape .brow{position:absolute;right:9px;top:8px;width:15px;height:3px;background:#111;border-radius:2px;transform:rotate(-18deg)}
+.tk-redtape .head{position:absolute;left:4px;top:6px;width:56px;height:50px;border-radius:14px;background:linear-gradient(160deg,#8b5cf6,#5b21b6);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.35)}
 .tk-redtape .eye{position:absolute;top:16px;width:9px;height:9px;border-radius:50%;background:#fff}
 .tk-redtape .eye.l{left:12px}.tk-redtape .eye.r{right:12px;box-shadow:0 0 0 3px #a3e635}
 .tk-redtape .stache{position:absolute;left:14px;top:32px;width:28px;height:7px;background:#111;border-radius:0 0 14px 14px}
-.tk-redtape .tie{position:absolute;left:26px;top:66px;width:12px;height:10px;background:#a3e635;clip-path:polygon(0 0,100% 0,50% 100%)}
+.tk-redtape .stamp{position:absolute;right:-14px;top:40px;width:18px;height:22px;border-radius:4px 4px 2px 2px;background:#a3e635;box-shadow:0 0 12px #a3e635;transform:rotate(18deg)}.tk-redtape .stamp:before{content:"";position:absolute;left:5px;top:-8px;width:8px;height:9px;background:#111;border-radius:3px 3px 0 0}
 #tk-bolt{position:absolute;right:14px;bottom:10px;width:12px;height:12px;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 35% 35%,#e5e7eb,#6b7280);box-shadow:0 0 0 2px rgba(0,0,0,.3)}
 #tk-bolt:after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:#374151;transform:rotate(-30deg)}
 @keyframes tk-fill{to{width:87%}}
@@ -135,8 +135,8 @@
           <div class="tk-small">Rebranding your city… complaints now ship in 7–10 business years.</div>
         </div>
         <div class="tk-insp">
-          <div class="tk-bubble"><small>Inspector Redtape</small>Your robot is in our custody now. Please hold.</div>
-          <div class="tk-redtape"><div class="hat"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="stache"></div></div><div class="tie"></div></div>
+          <div class="tk-bubble"><small>Commissioner Grudge</small>Phase one of my despicable plan: steal your robot. Phase two: make every complaint wait in line. Forever.</div>
+          <div class="tk-redtape"><div class="collar"></div><div class="head"><div class="brow"></div><div class="eye l"></div><div class="eye r"></div><div class="stache"></div></div><div class="stamp"></div></div>
         </div>
         </div>
         <div id="tk-bolt" title="loose bolt" role="button" aria-label="Loose bolt"></div>
