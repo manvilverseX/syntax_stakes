@@ -100,7 +100,7 @@
     var box = document.createElement('div');
     box.id = 'time-machine';
     // Positioned here (not only in era.css) so the switch is always on screen.
-    box.style.cssText = 'position:fixed;top:50%;right:8px;transform:translateY(-50%);z-index:2147483200;display:flex;flex-direction:column;gap:6px;padding:10px 8px;border-radius:16px;background:rgba(15,17,21,.88);backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:600 11px Inter,system-ui,sans-serif;color:#fff;text-align:center;width:auto;';
+    box.style.cssText = 'position:fixed;top:50%;right:8px;transform:translateY(-50%);z-index:2147482900;display:flex;flex-direction:column;gap:6px;padding:10px 8px;border-radius:16px;background:rgba(15,17,21,.88);backdrop-filter:blur(8px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:600 11px Inter,system-ui,sans-serif;color:#fff;text-align:center;width:auto;';
     var css = document.createElement('style');
     css.textContent = '#time-machine .tm-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:2px}' +
       '#time-machine .tm-btn{width:52px;padding:6px 0;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;font:600 11px Inter,system-ui,sans-serif}' +
