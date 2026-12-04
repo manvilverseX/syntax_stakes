@@ -1,4 +1,5 @@
-import { ChangeEvent, FormEvent, useRef, useState } from 'react';
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
+import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from 'react-leaflet';
 import {
   ArrowLeft,
   Camera,
@@ -20,7 +21,10 @@ import ErrorBanner from '@/components/ErrorBanner';
 import Spinner from '@/components/Spinner';
 import { submitIntake, uploadMedia } from '@/lib/api';
 import { useI18n } from '@/i18n/I18nContext';
+import { DEFAULT_MAP_CENTER, initLeafletIcons } from './MapView';
 import type { IntakeResponse } from '@/types';
+
+initLeafletIcons();
 
 interface ReportProps {
   onBack: () => void;
@@ -31,6 +35,26 @@ type Coordinates = { latitude: number; longitude: number };
 
 function formatCoordinates(coordinates: Coordinates): string {
   return `${coordinates.latitude.toFixed(5)}, ${coordinates.longitude.toFixed(5)}`;
+}
+
+function LocationMapEvents({ onPick }: { onPick: (coords: Coordinates) => void }) {
+  useMapEvents({
+    click(event) {
+      onPick({ latitude: event.latlng.lat, longitude: event.latlng.lng });
+    },
+  });
+  return null;
+}
+
+function LocationMapCenter({ coordinates }: { coordinates: Coordinates | null }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!coordinates) return;
+    map.flyTo([coordinates.latitude, coordinates.longitude], Math.max(map.getZoom(), 15));
+  }, [coordinates, map]);
+
+  return null;
 }
 
 export default function Report({ onBack, onTrack }: ReportProps) {
@@ -434,12 +458,52 @@ export default function Report({ onBack, onTrack }: ReportProps) {
               ? t('report.locationFinding')
               : coordinates
                 ? t('report.locationCaptured')
-                : t('report.locationUse')}
+                : 'Use my GPS'}
           </button>
+          <div className="mt-4">
+            <p className="mb-2 text-xs font-medium text-slate-500">
+              Tap anywhere on the map to set the issue pin, or use GPS above.
+            </p>
+            <div className="relative z-0 h-56 w-full overflow-hidden rounded-xl ring-1 ring-slate-200 sm:h-64">
+              <MapContainer
+                center={
+                  coordinates ? [coordinates.latitude, coordinates.longitude] : DEFAULT_MAP_CENTER
+                }
+                zoom={coordinates ? 15 : 13}
+                scrollWheelZoom
+                className="h-full w-full"
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                <LocationMapEvents
+                  onPick={(coords) => {
+                    setCoordinates(coords);
+                    setError(null);
+                  }}
+                />
+                <LocationMapCenter coordinates={coordinates} />
+                {coordinates && (
+                  <Marker position={[coordinates.latitude, coordinates.longitude]} />
+                )}
+              </MapContainer>
+            </div>
+          </div>
           {coordinates && (
-            <div className="mt-3 flex items-center gap-2 rounded-lg bg-success-50 px-3 py-2.5 text-sm text-success-800 ring-1 ring-inset ring-success-200">
-              <Check size={16} className="shrink-0 text-success-600" />
-              <span>{t('report.locationCoords', { coords: formatCoordinates(coordinates) })}</span>
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-success-50 px-3 py-2.5 text-sm text-success-800 ring-1 ring-inset ring-success-200">
+              <div className="flex items-center gap-2">
+                <Check size={16} className="shrink-0 text-success-600" />
+                <span>{t('report.locationCoords', { coords: formatCoordinates(coordinates) })}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCoordinates(null)}
+                aria-label="Clear selected location"
+                className="rounded p-1 text-success-700 transition-colors hover:bg-success-100"
+              >
+                <X size={15} />
+              </button>
             </div>
           )}
           <div className="relative mt-4">
