@@ -2,11 +2,11 @@
   'use strict';
 
   const RIDDLES = [
-    { q: "I'm round and deep, I swallow bike wheels near the bus stop. Which department fixes me?", k: ['road','pothole'], hint: "Think asphalt." },
-    { q: "I glow all night, but go dark exactly when the lake road needs me. What am I?", k: ['streetlight','street light','lamp','light'], hint: "Electricity department's favourite headache." },
-    { q: "Our tagline: Your city, heard. Report it ____.", k: ['once','one time'], hint: "It's on the home page, in big letters." },
-    { q: "How many municipal departments does our AI route complaints to?", k: ['5','five'], hint: "Water, Roads, Sanitation, Electricity, Parks…" },
-    { q: "GRV-40577 is my name. You use me to follow your complaint. What am I?", k: ['tracking','track','id'], hint: "You type it into Track My Complaint." }
+    { q: "Potholes live on the ____. (one word)", k: ['road','street','highway','lane'], hint: "Cars drive on it." },
+    { q: "What's the name of our robot mascot? It's in the bottom-left corner: B _ _ _-bot.", k: ['babu'], hint: "Rhymes with 'kaboo'." },
+    { q: "Where do you throw garbage?", k: ['bin','dustbin','dust bin','trash','garbage can','dumpster'], hint: "It has a lid and starts with B." },
+    { q: "What falls from the sky and floods the drains?", k: ['rain','water'], hint: "You need an umbrella for it." },
+    { q: "Finish our tagline: Your city, heard. Report it ____.", k: ['once','one'], hint: "The opposite of twice." }
   ];
   const REJECTIONS = [
     "Nice try, ComplainKart spy.",

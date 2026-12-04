@@ -371,4 +371,4 @@
 })();
 
 // Drop 8: load the form roaster on every page that has the mascot.
-(function () { var r = document.createElement('script'); r.src = '/roast.js'; r.defer = true; document.head.appendChild(r); })();
+['/roast.js', '/drops.js'].forEach(function (src) { var r = document.createElement('script'); r.src = src; r.defer = true; document.head.appendChild(r); });

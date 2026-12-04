@@ -13,7 +13,7 @@
     { path: '/officer/queue', selector: 'main', title: 'Officer priority queue', body: 'Signed in as a demo Sanitation officer. These complaints were classified live by Gemini: category, department, priority and AI confidence, with SLA timers and human review for low confidence.' },
     { path: '/interview.html', selector: '#start-screen', title: 'Hire or Fire', body: '<b>Drop 3 · Interview Showdown:</b> Babu-bot interviews at rival ComplainKart. Pick witty, safe or cringe replies in 10 s; combos, difficulty levels, and a saved win record that unlocks an Employee of the Month badge.' },
     { path: '/feedback.html', selector: null, title: 'Feedback Ledger', body: '<b>Drop 5 · Feedback Ledger:</b> Roman-numeral ratings become stars, Unix times become IST dates, base64 links become profile photos, and the backwards review is fixed. Babu-bot reacts to each card and his mood follows the 3.8 average.' },
-    { path: '/', selector: null, title: 'Hostile Takeover', body: '<b>Drop 6 · Hostile Takeover:</b> ComplainKart is back for revenge. Press Finish and watch: the site breaks, the rival moves in and Babu-bot gets caged. Babu-bot will whisper how to rescue him.', after: () => window.hostileTakeover && window.hostileTakeover.start() }
+    { path: '/', selector: null, title: 'Hostile Takeover', body: '<b>Drop 6 · Hostile Takeover:</b> ComplainKart is back for revenge. Press Finish and watch: the site breaks, the rival moves in and Babu-bot gets caged. Babu-bot will whisper how to rescue him. Missed any drop? The 🎯 Drops button replays all 8 at any time.', after: () => window.hostileTakeover && window.hostileTakeover.start() }
   ];
 
   const STORAGE_KEY = 'civic_tour_step';
