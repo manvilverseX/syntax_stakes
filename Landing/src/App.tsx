@@ -20,14 +20,14 @@ type Screen = 'home' | 'auth'
 
 // The 8 routable departments (the 9th, "other", goes to a human).
 const CATEGORIES = [
-  { name: 'Roads', icon: Construction, example: 'Pothole outside the bus stop has been growing for weeks.', tint: 'from-amber-500 to-orange-700' },
-  { name: 'Water Supply', icon: Droplets, example: 'No water in our lane since Monday morning.', tint: 'from-sky-500 to-blue-800' },
-  { name: 'Streetlights', icon: Lightbulb, example: 'Three lights on the main road are out after 9 pm.', tint: 'from-yellow-400 to-amber-700' },
-  { name: 'Garbage', icon: Trash2, example: 'Bins near the market have not been cleared in days.', tint: 'from-emerald-500 to-teal-800' },
-  { name: 'Drainage', icon: Waves, example: 'Drain overflows onto the road every time it rains.', tint: 'from-cyan-500 to-slate-800' },
-  { name: 'Electricity', icon: Zap, example: 'Loose wire hanging from the pole near the school.', tint: 'from-violet-500 to-indigo-800' },
-  { name: 'Parks', icon: Trees, example: 'Broken swings and no lighting in the ward park.', tint: 'from-lime-500 to-green-800' },
-  { name: 'Sanitation', icon: Sparkles, example: 'Public toilet near the station is locked and unclean.', tint: 'from-rose-500 to-pink-800' },
+  { name: 'Roads', img: '/cats/roads.jpg', dept: 'Roads', sla: '48h', icon: Construction, example: 'Pothole outside the bus stop has been growing for weeks.', tint: 'from-amber-500 to-orange-700' },
+  { name: 'Water Supply', img: '/cats/water.jpg', dept: 'Water Board', sla: '24h', icon: Droplets, example: 'No water in our lane since Monday morning.', tint: 'from-sky-500 to-blue-800' },
+  { name: 'Streetlights', img: '/cats/streetlights.jpg', dept: 'Electricity', sla: '12h', icon: Lightbulb, example: 'Three lights on the main road are out after 9 pm.', tint: 'from-yellow-400 to-amber-700' },
+  { name: 'Garbage', img: '/cats/garbage.jpg', dept: 'Sanitation', sla: '24h', icon: Trash2, example: 'Bins near the market have not been cleared in days.', tint: 'from-emerald-500 to-teal-800' },
+  { name: 'Drainage', img: '/cats/drainage.jpg', dept: 'Sanitation', sla: '24h', icon: Waves, example: 'Drain overflows onto the road every time it rains.', tint: 'from-cyan-500 to-slate-800' },
+  { name: 'Electricity', img: '/cats/electricity.jpg', dept: 'Electricity', sla: '12h', icon: Zap, example: 'Loose wire hanging from the pole near the school.', tint: 'from-violet-500 to-indigo-800' },
+  { name: 'Parks', img: '/cats/parks.jpg', dept: 'Parks', sla: '72h', icon: Trees, example: 'Broken swings and no lighting in the ward park.', tint: 'from-lime-500 to-green-800' },
+  { name: 'Sanitation', img: '/cats/sanitation.jpg', dept: 'Sanitation', sla: '24h', icon: Sparkles, example: 'Public toilet near the station is locked and unclean.', tint: 'from-rose-500 to-pink-800' },
 ]
 
 export default function App() {
@@ -149,21 +149,34 @@ export default function App() {
                 }}
               >
                 <div
-                  className={`w-[230px] h-[340px] rounded-3xl p-5 flex flex-col text-white bg-gradient-to-br ${c.tint} shadow-xl ${centre ? 'ring-4 ring-white shadow-2xl' : ''}`}
+                  className={`relative overflow-hidden w-[230px] h-[340px] rounded-3xl p-5 flex flex-col text-white shadow-xl transition-shadow duration-500 ${centre ? 'ring-4 ring-white shadow-2xl' : ''}`}
                 >
-                  <div className="flex items-center justify-between">
+                  {/* Real photo with a slow zoom on the centre card, tinted for readable text. */}
+                  <img
+                    src={c.img}
+                    alt=""
+                    loading="lazy"
+                    className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[6000ms] ease-out ${centre ? 'scale-110' : 'scale-100'}`}
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-br ${c.tint} opacity-40 mix-blend-multiply`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+                  <div className="relative flex items-center justify-between">
                     <span className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
                       <Icon size={22} />
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider bg-black/25 px-2.5 py-1 rounded-full">
+                    <span className="text-[10px] uppercase tracking-wider bg-black/40 backdrop-blur px-2.5 py-1 rounded-full">
                       AI-routed
                     </span>
                   </div>
-                  <h3 className="mt-auto text-2xl font-semibold">{c.name}</h3>
-                  <p className="mt-2 text-sm text-white/85 leading-snug">"{c.example}"</p>
+                  <h3 className="relative mt-auto text-2xl font-semibold">{c.name}</h3>
+                  <div className="relative mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                    <span className="bg-white/15 backdrop-blur px-2 py-0.5 rounded-full">→ {c.dept}</span>
+                    <span className="bg-white/15 backdrop-blur px-2 py-0.5 rounded-full">Fix in {c.sla}</span>
+                  </div>
+                  <p className="relative mt-2 text-sm text-white/85 leading-snug">"{c.example}"</p>
                   <button
                     onClick={() => goToAuth('citizen')}
-                    className="mt-5 bg-white text-[#0f1115] text-sm font-medium py-2.5 rounded-xl hover:bg-white/90"
+                    className="relative mt-4 bg-white text-[#0f1115] text-sm font-medium py-2.5 rounded-xl hover:bg-white/90"
                   >
                     Report
                   </button>
@@ -269,6 +282,29 @@ export default function App() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── Journey in photos ── */}
+      <section className="max-w-6xl mx-auto px-6 pb-20">
+        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-8">
+          From <span className="serif italic font-normal">reported</span> to fixed.
+        </h2>
+        <div className="grid md:grid-cols-3 gap-5">
+          {[
+            ['/cats/roads.jpg', '01 · Reported', 'A citizen snaps the pothole and writes a line in Hindi.'],
+            ['/city.jpg', '02 · Routed', 'AI picks Roads, marks it High, and starts a 48-hour clock.'],
+            ['/cats/parks.jpg', '03 · Fixed', 'The officer closes it, and the citizen sees it go green.'],
+          ].map(([src, step, text]) => (
+            <div key={step} className="group relative h-80 rounded-3xl overflow-hidden">
+              <img src={src} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <div className="absolute bottom-0 p-6 text-white">
+                <div className="text-xs uppercase tracking-[0.18em] text-white/70">{step}</div>
+                <p className="mt-2 text-lg leading-snug">{text}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

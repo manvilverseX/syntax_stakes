@@ -228,7 +228,17 @@ export default function Queue() {
                     <td className="px-5 py-3.5 max-w-[220px]">
                       <p className="truncate text-gray-700">{item.summary ?? '—'}</p>
                     </td>
-                    <td className="px-5 py-3.5 text-gray-500">{CATEGORY_LABELS[item.category]}</td>
+                    <td className="px-5 py-3.5 text-gray-500">
+                      <span className="flex items-center gap-2.5">
+                        <img
+                          src={`/cats/${({ water_supply: 'water', roads: 'roads', streetlights: 'streetlights', garbage: 'garbage', drainage: 'drainage', electricity: 'electricity', parks: 'parks', sanitation: 'sanitation' } as Record<string, string>)[item.category] ?? 'roads'}.jpg`}
+                          alt=""
+                          loading="lazy"
+                          className="h-8 w-8 shrink-0 rounded-lg object-cover"
+                        />
+                        {CATEGORY_LABELS[item.category]}
+                      </span>
+                    </td>
                     <td className="px-5 py-3.5 text-gray-600">{item.department ?? <span className="text-gray-300">—</span>}</td>
                     <td className="px-5 py-3.5"><PriorityBadge priority={item.priority} /></td>
                     <td className="px-5 py-3.5">

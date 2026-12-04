@@ -192,6 +192,11 @@
   .bb-root.bb-sad { --ry: 10deg; --rx: 18deg; --rz: 4deg; --glow: #9fb4ff; }
   .bb-root.bb-sad .bb-eye { height: 9px; top: 22px; border-radius: 8px 8px 0 0; }
   .bb-root.bb-sad .bb-mouth { border-bottom: none; border-top: 3px solid var(--glow); border-radius: 10px 10px 0 0; top: 42px; }
+  /* Smaller on ordinary screens so the mascot stops covering page content. */
+  @media (max-width: 1440px) { .bb-root { transform: scale(.78); transform-origin: bottom left; } }
+  .bb-root.bb-smug { --ry: 22deg; --rx: 6deg; --rz: 9deg; --glow: #ffd54a; }
+  .bb-root.bb-smug .bb-eye { height: 8px; top: 24px; border-radius: 0 0 10px 10px; }
+  .bb-root.bb-smug .bb-mouth { height: 8px; width: 22px; border-bottom: 3px solid var(--glow); border-top: none; border-radius: 0 0 14px 0; top: 38px; transform: translateX(6px) rotate(-10deg); }
   .bb-root.bb-scared { --ry: 0; --rx: -10deg; --rz: -3deg; --glow: #a3e635; }
   .bb-root.bb-scared .bb-eye { height: 18px; width: 18px; top: 16px; border-radius: 50%; }
   .bb-root.bb-scared .bb-mouth { width: 12px; height: 12px; border: 3px solid var(--glow); border-radius: 50%; left: 50%; transform: translateX(-50%); top: 38px; }
@@ -292,7 +297,7 @@
 
   function updateLabel() {
     const hired = localStorage.getItem('bb_hired') === '1';
-    const names = { happy: 'Happy', bored: 'Bored', missed: 'Missed you', annoyed: 'Annoyed', neutral: 'Neutral', sad: 'Sad', scared: 'Scared' };
+    const names = { happy: 'Happy', bored: 'Bored', missed: 'Missed you', annoyed: 'Annoyed', neutral: 'Neutral', sad: 'Sad', scared: 'Scared', smug: 'Smug' };
     els.label.textContent = 'Babu-bot · ' + names[currentMood] + (hired ? ' · 🏅 Employee of the Month' : '');
   }
 
@@ -306,12 +311,12 @@
 
   // ---------- API ----------
   function setMood(mood, anim) {
-    if (!['happy', 'bored', 'missed', 'annoyed', 'neutral', 'sad', 'scared'].includes(mood)) return;
+    if (!['happy', 'bored', 'missed', 'annoyed', 'neutral', 'sad', 'scared', 'smug'].includes(mood)) return;
     if (window.__bbCaged && mood !== 'scared') return; // Drop 6: stays scared until rescued
     currentMood = mood;
     setMoodClass(mood);
     updateLabel();
-    const animMap = { happy: 'bb-bounce', bored: 'bb-sway', missed: 'bb-spin', annoyed: 'bb-shake', neutral: 'bb-bounce', sad: 'bb-sway', scared: 'bb-shake' };
+    const animMap = { happy: 'bb-bounce', bored: 'bb-sway', missed: 'bb-spin', annoyed: 'bb-shake', neutral: 'bb-bounce', sad: 'bb-sway', scared: 'bb-shake', smug: 'bb-sway' };
     if (anim !== false) triggerAnim(animMap[mood]);
   }
 
@@ -364,3 +369,6 @@
   };
   window.dispatchEvent(new Event('babubot-ready'));
 })();
+
+// Drop 8: load the form roaster on every page that has the mascot.
+(function () { var r = document.createElement('script'); r.src = '/roast.js'; r.defer = true; document.head.appendChild(r); })();

@@ -2,14 +2,14 @@
   'use strict';
 
   const STEPS = [
-    { path: '/', selector: '.bb-root', title: 'Meet CivicSahayak + Babu-bot', body: 'Citizens report a civic problem once; AI sends it to the right department. <b>Drop 1 · The Commentator:</b> Babu-bot, our sarcastic clerk robot, reacts to your clicks, typing, scrolling, copying and resizing.' },
+    { path: '/', selector: '.bb-root', title: 'Meet CivicSahayak + Babu-bot', body: 'Citizens report a civic problem once; AI sends it to the right department. <b>Drop 1 · The Commentator:</b> Babu-bot, our sarcastic clerk robot, reacts to your clicks, typing, scrolling, copying and resizing. <b>Drop 7 · The Bouncer:</b> he also guards the door with a riddle for new visitors.' },
     { path: '/', selector: '[data-runaway]', title: 'One report, no forms to decode', body: 'Citizens start here. <b>Drop 1 · Runaway button:</b> try to catch "Report an issue": it dodges 3 times, then gives up. Keyboard users are never blocked.' },
     { path: '/', selector: '#categories', title: 'AI routing with deadlines', body: '9 complaint categories map to 5 departments, each with an SLA deadline. <b>Drop 2 · Mood Swings:</b> idle 15 s, switch tabs, or chase the button and Babu-bot’s 3D face turns Bored, Missed you or Annoyed.' },
-    { path: '/', selector: '#time-machine', title: 'Time Machine', body: '<b>Drop 4 · Time Machine:</b> restyle the whole platform as 1999, 2010 or 2077, including Babu-bot and his lines. Every era stays usable. Next, we sign you in as a demo citizen.', login: 'citizen' },
+    { path: '/', selector: '#time-machine', title: 'Time Machine', body: '<b>Drop 4 · Time Machine:</b> tap the ⏱ clock in the bottom-right corner and restyle the whole platform as 1999, 2010 or 2077, including Babu-bot and his lines. Every era stays usable. Next, we sign you in as a demo citizen.', login: 'citizen' },
     { path: '/citizen/', selector: '#tour-lang', title: 'Any language', body: 'Signed in as a demo citizen, no form needed. Switch the portal between English, Hindi and Kannada, and write or speak your complaint in <b>any</b> language: Gemini understands it and routes it in English for the officer.' },
-    { path: '/citizen/', click: '#tour-report-btn', selector: '#tour-describe', title: 'Describe it your way', body: 'Type it like you would say it: Hinglish, Hindi, Tamil, anything. No category picking, no department lookup. The AI works out category, department and priority.' },
+    { path: '/citizen/', click: '#tour-report-btn', selector: '#tour-describe', title: 'Describe it your way', body: 'Type it like you would say it: Hinglish, Hindi, Tamil, anything. No category picking, no department lookup. The AI works out category, department and priority. <b>Drop 8 · Roast My Form:</b> watch: we just submitted it empty, so Babu-bot turned Smug and roasted it, with the fix.', onShow: () => { const f = document.querySelector('form'); if (f) f.requestSubmit(); } },
     { path: '/citizen/', click: '#tour-report-btn', selector: '#tour-photo', title: 'Photo complaints', body: 'Snap a photo of the pothole or garbage pile. The AI <b>looks at the picture</b>, writes what it sees, and uses that to classify the complaint. Babu-bot comments on the images you hover too.' },
-    { path: '/citizen/', click: '#tour-report-btn', selector: '#tour-voice', title: 'Voice notes', body: 'Can’t type? Record a voice note in your own language and it is attached to the complaint. Next: what the officer sees.', login: 'officer' },
+    { path: '/citizen/', click: '#tour-report-btn', selector: '#tour-voice', title: 'Voice notes', body: 'Can’t type? Record a voice note in your own language and it is attached to the complaint. Below it, pin the exact spot on the map. Next: what the officer sees.', login: 'officer' },
     { path: '/officer/queue', selector: 'main', title: 'Officer priority queue', body: 'Signed in as a demo Sanitation officer. These complaints were classified live by Gemini: category, department, priority and AI confidence, with SLA timers and human review for low confidence.' },
     { path: '/interview.html', selector: '#start-screen', title: 'Hire or Fire', body: '<b>Drop 3 · Interview Showdown:</b> Babu-bot interviews at rival ComplainKart. Pick witty, safe or cringe replies in 10 s; combos, difficulty levels, and a saved win record that unlocks an Employee of the Month badge.' },
     { path: '/feedback.html', selector: null, title: 'Feedback Ledger', body: '<b>Drop 5 · Feedback Ledger:</b> Roman-numeral ratings become stars, Unix times become IST dates, base64 links become profile photos, and the backwards review is fixed. Babu-bot reacts to each card and his mood follows the 3.8 average.' },
@@ -241,6 +241,7 @@
     const rect = positionHighlight(el);
     renderCard(step, currentStep);
     positionCard(rect, !!el);
+    if (step.onShow) setTimeout(step.onShow, 2200); // live demo of the drop on this step
 
     if (!resizeHandler) {
       resizeHandler = () => {
