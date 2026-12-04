@@ -1,25 +1,131 @@
 """
 Citizen-facing endpoints: check status, confirm/reopen resolution.
 """
-from typing import List
+from typing import List, Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import func
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import get_current_account
+from app.auth import get_current_account, get_current_account_optional
 from app.db import get_db
-from app.models import Account, Department, Grievance, GrievanceStatus, StatusHistory
+from app.models import (
+    Account,
+    Category,
+    Department,
+    Grievance,
+    GrievanceStatus,
+    GrievanceUpvote,
+    StatusHistory,
+)
 from app.schemas import (
     GrievanceStatusResponse,
     MediaItem,
     MyGrievanceItem,
+    PublicGrievanceItem,
     SubtaskEntry,
     TimelineEntry,
+    UpvoteResponse,
     VerifyRequest,
     VerifyResponse,
 )
 
 router = APIRouter(tags=["citizen"])
+
+STATUS_TO_LABEL = {
+    GrievanceStatus.new: "Reported",
+    GrievanceStatus.assigned: "Reported",
+    GrievanceStatus.in_progress: "In progress",
+    GrievanceStatus.escalated: "In progress",
+    GrievanceStatus.resolved: "Fixed",
+    GrievanceStatus.closed: "Fixed",
+    GrievanceStatus.reopened: "Reopened",
+}
+
+STATUS_LABEL_FILTERS = {
+    "reported": (GrievanceStatus.new, GrievanceStatus.assigned),
+    "in progress": (GrievanceStatus.in_progress, GrievanceStatus.escalated),
+    "fixed": (GrievanceStatus.resolved, GrievanceStatus.closed),
+    "reopened": (GrievanceStatus.reopened,),
+}
+
+
+@router.get("/grievances", response_model=List[PublicGrievanceItem])
+def list_public_grievances(
+    sort: Literal["top", "newest"] = Query(default="newest"),
+    status: Optional[str] = Query(default=None),
+    category: Optional[Category] = Query(default=None),
+    db: Session = Depends(get_db),
+    account: Optional[Account] = Depends(get_current_account_optional),
+):
+    """Public feed of top-level civic issues with upvote counts and optional auth state."""
+    upvote_counts = (
+        db.query(
+            GrievanceUpvote.grievance_id.label("grievance_id"),
+            func.count(GrievanceUpvote.id).label("cnt"),
+        )
+        .group_by(GrievanceUpvote.grievance_id)
+        .subquery()
+    )
+    count_col = func.coalesce(upvote_counts.c.cnt, 0)
+
+    query = (
+        db.query(Grievance, count_col)
+        .outerjoin(upvote_counts, upvote_counts.c.grievance_id == Grievance.id)
+        .filter(Grievance.parent_id.is_(None))
+    )
+
+    if status is not None and status.strip():
+        normalized = status.strip().lower()
+        if normalized in STATUS_LABEL_FILTERS:
+            query = query.filter(Grievance.status.in_(STATUS_LABEL_FILTERS[normalized]))
+        else:
+            try:
+                query = query.filter(Grievance.status == GrievanceStatus(normalized))
+            except ValueError:
+                raise HTTPException(status_code=422, detail=f"Invalid status filter: {status}")
+
+    if category is not None:
+        query = query.filter(Grievance.category == category)
+
+    if sort == "top":
+        query = query.order_by(count_col.desc(), Grievance.created_at.desc())
+    else:
+        query = query.order_by(Grievance.created_at.desc())
+
+    rows = query.all()
+
+    upvoted_ids = set()
+    if account is not None and rows:
+        grievance_ids = [g.id for g, _ in rows]
+        upvoted_rows = (
+            db.query(GrievanceUpvote.grievance_id)
+            .filter(
+                GrievanceUpvote.account_id == account.id,
+                GrievanceUpvote.grievance_id.in_(grievance_ids),
+            )
+            .all()
+        )
+        upvoted_ids = {row[0] for row in upvoted_rows}
+
+    return [
+        PublicGrievanceItem(
+            tracking_id=g.tracking_id,
+            description=g.description,
+            category=g.category,
+            priority=g.priority,
+            status=g.status,
+            status_label=STATUS_TO_LABEL.get(g.status, "Reported"),
+            lat=g.lat,
+            lng=g.lng,
+            address=g.address,
+            upvote_count=int(cnt or 0),
+            has_upvoted=g.id in upvoted_ids,
+            created_at=g.created_at,
+        )
+        for g, cnt in rows
+    ]
 
 
 @router.get("/citizen/my-grievances", response_model=List[MyGrievanceItem])
@@ -136,3 +242,47 @@ def verify_grievance(tracking_id: str, payload: VerifyRequest, db: Session = Dep
     db.refresh(grievance)
 
     return VerifyResponse(tracking_id=grievance.tracking_id, status=grievance.status)
+
+
+@router.post("/grievance/{tracking_id}/upvote", response_model=UpvoteResponse)
+def toggle_upvote(
+    tracking_id: str,
+    db: Session = Depends(get_db),
+    account: Account = Depends(get_current_account),
+):
+    """Toggle the authenticated account's upvote on an issue."""
+    grievance = _get_grievance_or_404(db, tracking_id)
+
+    existing = (
+        db.query(GrievanceUpvote)
+        .filter(
+            GrievanceUpvote.grievance_id == grievance.id,
+            GrievanceUpvote.account_id == account.id,
+        )
+        .first()
+    )
+
+    if existing is not None:
+        db.delete(existing)
+        db.commit()
+        has_upvoted = False
+    else:
+        try:
+            db.add(GrievanceUpvote(grievance_id=grievance.id, account_id=account.id))
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+        has_upvoted = True
+
+    upvote_count = (
+        db.query(func.count(GrievanceUpvote.id))
+        .filter(GrievanceUpvote.grievance_id == grievance.id)
+        .scalar()
+        or 0
+    )
+
+    return UpvoteResponse(
+        tracking_id=grievance.tracking_id,
+        upvote_count=int(upvote_count),
+        has_upvoted=has_upvoted,
+    )

@@ -187,6 +187,23 @@ class Grievance(Base):
     vector = relationship(
         "ComplaintVector", back_populates="grievance", uselist=False, cascade="all, delete-orphan"
     )
+    upvotes = relationship("GrievanceUpvote", back_populates="grievance", cascade="all, delete-orphan")
+
+
+class GrievanceUpvote(Base):
+    __tablename__ = "grievance_upvotes"
+
+    id = Column(Integer, primary_key=True)
+    grievance_id = Column(Integer, ForeignKey("grievances.id", ondelete="CASCADE"), nullable=False, index=True)
+    account_id = Column(Integer, ForeignKey("accounts.id", ondelete="CASCADE"), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    __table_args__ = (
+        UniqueConstraint("grievance_id", "account_id", name="uq_grievance_upvotes_grievance_account"),
+    )
+
+    grievance = relationship("Grievance", back_populates="upvotes")
+    account = relationship("Account")
 
 
 class GrievanceMedia(Base):
