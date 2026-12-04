@@ -57,9 +57,9 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#drops-btn{position:fixed;right:24px;bottom:140px;z-index:2147482900;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(15,17,21,.9);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}' +
+    '#drops-btn{position:fixed;right:112px;bottom:84px;z-index:2147482900;height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(15,17,21,.9);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35)}' +
     '#drops-btn:hover{background:#0f1115}' +
-    '#drops-panel{position:fixed;right:24px;bottom:194px;z-index:2147482900;width:340px;max-height:calc(100vh - 214px);overflow:auto;background:#fff;color:#0f1115;border-radius:22px;box-shadow:0 20px 60px rgba(15,17,21,.35);font-family:Inter,system-ui,sans-serif;padding:18px}' +
+    '#drops-panel{position:fixed;right:24px;bottom:140px;z-index:2147482900;width:340px;max-height:calc(100vh - 160px);overflow:auto;background:#fff;color:#0f1115;border-radius:22px;box-shadow:0 20px 60px rgba(15,17,21,.35);font-family:Inter,system-ui,sans-serif;padding:18px}' +
     '#drops-panel h3{margin:0;font-size:16px;letter-spacing:-.01em}#drops-panel p.s{margin:2px 0 12px;font-size:12px;color:#6b7280}' +
     '#drops-panel .row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid #f1f2f4}' +
     '#drops-panel .n{width:26px;height:26px;border-radius:8px;background:#0f1115;color:#ffd54a;font-weight:700;font-size:12px;display:grid;place-items:center}' +
@@ -76,6 +76,7 @@
 
   function closePanel() { if (panel) { panel.remove(); panel = null; btn.setAttribute('aria-expanded', 'false'); } }
   function openPanel() {
+    var tm = document.getElementById('time-machine'); if (tm) tm.classList.remove('tm-open');
     panel = document.createElement('div');
     panel.id = 'drops-panel';
     panel.setAttribute('role', 'dialog');
@@ -95,6 +96,8 @@
     btn.setAttribute('aria-expanded', 'true');
   }
   btn.addEventListener('click', function () { panel ? closePanel() : openPanel(); });
+  // Opening the Time Machine closes this panel, so the two never overlap.
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.tm-toggle')) closePanel(); }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePanel(); });
 
   function mount() {
