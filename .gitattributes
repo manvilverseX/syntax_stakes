@@ -1,0 +1,20 @@
+# Normalize line endings across operating systems
+* text=auto eol=lf
+
+# Force Windows batch files to CRLF if added
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.zip binary
