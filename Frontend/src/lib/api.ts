@@ -3,18 +3,9 @@ import type {
   IntakeResponse,
   MediaUploadResponse,
   MyGrievanceItem,
-  PublicGrievanceItem,
-  UpvoteResponse,
   VerifyResponse,
 } from '@/types';
-import {
-  mockIntake,
-  mockGetStatus,
-  mockVerify,
-  mockGetMyGrievances,
-  mockGetPublicGrievances,
-  mockToggleUpvote,
-} from './mockApi';
+import { mockIntake, mockGetStatus, mockVerify, mockGetMyGrievances } from './mockApi';
 
 // Empty default = same origin, which is how we deploy: one FastAPI process
 // serves this app at /citizen/ and the API at unprefixed paths. Set it only
@@ -39,15 +30,6 @@ export function isLoggedIn(): boolean {
   return getAuthToken() !== null;
 }
 
-export class ApiHttpError extends Error {
-  status: number;
-  constructor(status: number, message: string) {
-    super(message);
-    this.status = status;
-    this.name = 'ApiHttpError';
-  }
-}
-
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     ...options,
@@ -57,7 +39,7 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
     },
   });
   if (!res.ok) {
-    throw new ApiHttpError(res.status, `Request failed (${res.status})`);
+    throw new Error(`Request failed (${res.status})`);
   }
   return res.json() as Promise<T>;
 }
@@ -123,46 +105,6 @@ export async function verifyGrievance(
     {
       method: 'POST',
       body: JSON.stringify({ confirmed }),
-    },
-  );
-}
-
-export interface PublicGrievancesParams {
-  sort?: 'top' | 'newest';
-  status?: string;
-  category?: string;
-}
-
-export async function getPublicGrievances(
-  params?: PublicGrievancesParams,
-): Promise<PublicGrievanceItem[]> {
-  if (isMockMode) {
-    return mockGetPublicGrievances(params);
-  }
-  const search = new URLSearchParams();
-  if (params?.sort) search.set('sort', params.sort);
-  if (params?.status) search.set('status', params.status);
-  if (params?.category) search.set('category', params.category);
-  const qs = search.toString();
-  const token = getAuthToken();
-  return request<PublicGrievanceItem[]>(`${API_BASE_URL}/grievances${qs ? `?${qs}` : ''}`, {
-    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-  });
-}
-
-export async function toggleUpvote(trackingId: string): Promise<UpvoteResponse> {
-  if (isMockMode) {
-    return mockToggleUpvote(trackingId);
-  }
-  const token = getAuthToken();
-  if (!token) {
-    throw new ApiHttpError(401, 'Please sign in to upvote this issue.');
-  }
-  return request<UpvoteResponse>(
-    `${API_BASE_URL}/grievance/${encodeURIComponent(trackingId)}/upvote`,
-    {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}` },
     },
   );
 }

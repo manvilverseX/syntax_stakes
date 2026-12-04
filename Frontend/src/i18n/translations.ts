@@ -176,7 +176,6 @@ const en: TranslationDict = {
   'status.update': 'Update',
 
   // My Complaints
-  'header.publicIssues': 'Public Issues',
   'header.myComplaints': 'My Complaints',
   'myComplaints.back': 'Back to home',
   'myComplaints.title': 'My Complaints',
@@ -342,7 +341,6 @@ const hi: TranslationDict = {
   'status.update': 'अपडेट',
 
   // My Complaints
-  'header.publicIssues': 'सार्वजनिक मुद्दे',
   'header.myComplaints': 'मेरी शिकायतें',
   'myComplaints.back': 'होम पर वापस',
   'myComplaints.title': 'मेरी शिकायतें',
@@ -508,7 +506,6 @@ const kn: TranslationDict = {
   'status.update': 'ಅಪ್‌ಡೇಟ್',
 
   // My Complaints
-  'header.publicIssues': 'ಸಾರ್ವಜನಿಕ ಸಮಸ್ಯೆಗಳು',
   'header.myComplaints': 'ನನ್ನ ದೂರುಗಳು',
   'myComplaints.back': 'ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ',
   'myComplaints.title': 'ನನ್ನ ದೂರುಗಳು',

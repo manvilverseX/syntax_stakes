@@ -1,11 +1,4 @@
-import type {
-  GrievanceStatusResponse,
-  IntakeResponse,
-  MyGrievanceItem,
-  PublicGrievanceItem,
-  UpvoteResponse,
-  VerifyResponse,
-} from '@/types';
+import type { GrievanceStatusResponse, IntakeResponse, MyGrievanceItem, VerifyResponse } from '@/types';
 
 const MOCK_GRIEVANCE: GrievanceStatusResponse = {
   tracking_id: 'GRV-10023',
@@ -137,74 +130,5 @@ export async function mockVerify(_trackingId: string, confirmed: boolean): Promi
   return {
     confirmed,
     message: confirmed ? 'Complaint confirmed as resolved' : 'Complaint reopened',
-  };
-}
-
-const MOCK_PUBLIC_ISSUES: PublicGrievanceItem[] = [
-  {
-    tracking_id: 'GRV-10001',
-    description: 'Deep pothole near Anil Kumble Circle causing two-wheelers to swerve.',
-    category: 'roads',
-    priority: 'high',
-    status: 'new',
-    status_label: 'Reported',
-    lat: 12.9756,
-    lng: 77.6066,
-    address: 'MG Road, Bengaluru',
-    upvote_count: 8,
-    has_upvoted: false,
-    created_at: '2026-08-13T09:30:00Z',
-  },
-  {
-    tracking_id: 'GRV-10002',
-    description: 'Main drinking water pipeline burst flooding 100 Feet Road junction.',
-    category: 'water_supply',
-    priority: 'critical',
-    status: 'in_progress',
-    status_label: 'In progress',
-    lat: 12.9784,
-    lng: 77.6408,
-    address: '100 Feet Road, Indiranagar, Bengaluru',
-    upvote_count: 6,
-    has_upvoted: true,
-    created_at: '2026-08-13T11:00:00Z',
-  },
-];
-
-export async function mockGetPublicGrievances(params?: {
-  sort?: 'top' | 'newest';
-  status?: string;
-  category?: string;
-}): Promise<PublicGrievanceItem[]> {
-  await delay(300);
-  let items = [...MOCK_PUBLIC_ISSUES];
-  if (params?.status) {
-    items = items.filter(
-      (i) =>
-        i.status === params.status ||
-        i.status_label.toLowerCase() === params.status?.toLowerCase(),
-    );
-  }
-  if (params?.category) {
-    items = items.filter((i) => i.category === params.category);
-  }
-  if (params?.sort === 'top') {
-    items.sort((a, b) => b.upvote_count - a.upvote_count);
-  }
-  return items;
-}
-
-export async function mockToggleUpvote(trackingId: string): Promise<UpvoteResponse> {
-  await delay(200);
-  const found = MOCK_PUBLIC_ISSUES.find((i) => i.tracking_id === trackingId);
-  if (!found) {
-    return { tracking_id: trackingId, upvote_count: 1, has_upvoted: true };
-  }
-  found.has_upvoted = !found.has_upvoted;
-  found.upvote_count = Math.max(0, found.upvote_count + (found.has_upvoted ? 1 : -1));
-  return {
-    tracking_id: found.tracking_id,
-    upvote_count: found.upvote_count,
-    has_upvoted: found.has_upvoted,
   };
 }
