@@ -36,6 +36,8 @@ __all__ = [
     "AccountOut",
     "AuthResponse",
     "MyGrievanceItem",
+    "UpvoteResponse",
+    "PublicGrievanceItem",
 ]
 
 
@@ -203,4 +205,25 @@ class MyGrievanceItem(BaseModel):
     priority: Priority
     department: Optional[str] = None
     summary: Optional[str] = None
+    created_at: datetime
+
+
+class UpvoteResponse(BaseModel):
+    tracking_id: str
+    upvote_count: int
+    has_upvoted: bool
+
+
+class PublicGrievanceItem(BaseModel):
+    tracking_id: str
+    description: str
+    category: Category
+    priority: Priority
+    status: GrievanceStatus
+    status_label: str
+    lat: Optional[float] = None
+    lng: Optional[float] = None
+    address: Optional[str] = None
+    upvote_count: int = 0
+    has_upvoted: bool = False
     created_at: datetime
