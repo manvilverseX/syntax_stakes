@@ -43,12 +43,12 @@ export default function Home({ onNavigate }: HomeProps) {
   ];
 
   const CATEGORIES = [
-    { label: t('home.category.water'), emoji: '💧' },
-    { label: t('home.category.potholes'), emoji: '🛣️' },
-    { label: t('home.category.garbage'), emoji: '🗑️' },
-    { label: t('home.category.streetlights'), emoji: '💡' },
-    { label: t('home.category.drainage'), emoji: '🚰' },
-    { label: t('home.category.trees'), emoji: '🌳' },
+    { label: t('home.category.water'), emoji: '💧', img: '/cats/water.jpg' },
+    { label: t('home.category.potholes'), emoji: '🛣️', img: '/cats/roads.jpg' },
+    { label: t('home.category.garbage'), emoji: '🗑️', img: '/cats/garbage.jpg' },
+    { label: t('home.category.streetlights'), emoji: '💡', img: '/cats/streetlights.jpg' },
+    { label: t('home.category.drainage'), emoji: '🚰', img: '/cats/drainage.jpg' },
+    { label: t('home.category.trees'), emoji: '🌳', img: '/cats/parks.jpg' },
   ];
 
   return (
@@ -136,15 +136,19 @@ export default function Home({ onNavigate }: HomeProps) {
         <h2 className="mb-4 text-center text-sm font-semibold uppercase tracking-wide text-gray-400">
           {t('home.categoriesTitle')}
         </h2>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {CATEGORIES.map((cat) => (
-            <div
+            <button
               key={cat.label}
-              className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-gray-600"
+              onClick={() => onNavigate('report')}
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl text-left"
             >
-              <span className="text-base">{cat.emoji}</span>
-              {cat.label}
-            </div>
+              <img src={cat.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <span className="absolute bottom-3 left-3 right-3 text-sm font-medium text-white">
+                <span className="mr-1">{cat.emoji}</span>{cat.label}
+              </span>
+            </button>
           ))}
         </div>
       </section>
