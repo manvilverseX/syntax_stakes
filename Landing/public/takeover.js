@@ -161,7 +161,9 @@
   // ---------- triggers ----------
   // auto start
   if (location.pathname === '/' && !sessionStorage.getItem('civic_takeover_done') && !localStorage.getItem('civic_tour_step')) {
-    setTimeout(start, rand(30000, 60000));
+    // Wait until the visitor is past the Drop 7 bouncer before the countdown matters.
+    const autoStart = () => (document.getElementById('bouncer') ? setTimeout(autoStart, 5000) : start());
+    setTimeout(autoStart, rand(30000, 60000));
   }
 
   // key buffer
