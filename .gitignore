@@ -15,3 +15,5 @@ ai_service/tests/holdout_results/_partial.json
 .DS_Store
 Thumbs.db
 
+# Claude Code local state (per-developer, not shared)
+.claude/
