@@ -5,6 +5,7 @@ import Home from '@/screens/Home';
 import Report from '@/screens/Report';
 import Track from '@/screens/Track';
 import MyComplaints from '@/screens/MyComplaints';
+import PublicFeed from '@/screens/PublicFeed';
 import { useI18n } from '@/i18n/I18nContext';
 
 function App() {
@@ -31,6 +32,9 @@ function App() {
         {screen === 'track' && <Track initialTrackingId={trackingId} onBack={() => navigate('home')} />}
         {screen === 'my-complaints' && (
           <MyComplaints onBack={() => navigate('home')} onTrack={goToTrack} />
+        )}
+        {screen === 'public-feed' && (
+          <PublicFeed onBack={() => navigate('home')} onTrack={goToTrack} />
         )}
       </main>
 

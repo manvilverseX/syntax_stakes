@@ -1,4 +1,4 @@
-import { FileText, ShieldCheck } from 'lucide-react';
+import { FileText, Globe, ShieldCheck } from 'lucide-react';
 import { isMockMode, isLoggedIn } from '@/lib/api';
 import { useI18n } from '@/i18n/I18nContext';
 import LanguageSelector from '@/components/LanguageSelector';
@@ -26,6 +26,15 @@ export default function Header({ onNavigate }: HeaderProps) {
           </div>
         </div>
         <div className="flex items-center gap-3">
+          {onNavigate && (
+            <button
+              onClick={() => onNavigate('public-feed')}
+              className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary-600"
+            >
+              <Globe size={16} />
+              <span className="hidden sm:inline">{t('header.publicIssues')}</span>
+            </button>
+          )}
           {onNavigate && isLoggedIn() && (
             <button
               onClick={() => onNavigate('my-complaints')}

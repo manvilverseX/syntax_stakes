@@ -66,4 +66,27 @@ export interface MediaUploadResponse {
   description?: string | null;
 }
 
-export type Screen = 'home' | 'report' | 'track' | 'my-complaints';
+export type Screen = 'home' | 'report' | 'track' | 'my-complaints' | 'public-feed';
+
+export type StatusLabel = 'Reported' | 'In progress' | 'Fixed' | 'Reopened';
+
+export interface PublicGrievanceItem {
+  tracking_id: string;
+  description: string;
+  category: string;
+  priority: 'low' | 'medium' | 'high' | 'critical' | string;
+  status: GrievanceStatus;
+  status_label: StatusLabel | string;
+  lat: number | null;
+  lng: number | null;
+  address: string | null;
+  upvote_count: number;
+  has_upvoted: boolean;
+  created_at: string;
+}
+
+export interface UpvoteResponse {
+  tracking_id: string;
+  upvote_count: number;
+  has_upvoted: boolean;
+}
