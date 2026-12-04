@@ -62,6 +62,8 @@ class MediaUploadResponse(BaseModel):
     kind: str
     transcript: Optional[str] = None
     description: Optional[str] = None
+    category: Optional[Category] = None
+    priority: Optional[Priority] = None
 
 
 class IntakeResponse(BaseModel):
@@ -72,6 +74,7 @@ class IntakeResponse(BaseModel):
     department: Optional[str] = None
     summary: Optional[str] = None
     merged: bool = False
+    merged_into: Optional[str] = None
     split: bool = False
     subtask_tracking_ids: List[str] = []
 

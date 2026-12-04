@@ -16,6 +16,8 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request, UploadFile
 
 from app import ai_client
+from ai_service import classify_complaint as ai_classify_complaint
+from app.models import Category, Priority
 from app.schemas import MediaUploadResponse
 
 logger = logging.getLogger("grievanceai.media")
@@ -60,6 +62,8 @@ async def upload_media(request: Request, file: UploadFile):
 
     transcript = None
     description = None
+    category = None
+    priority = None
     if kind == "audio":
         try:
             transcript = ai_client.transcribe_audio(str(local_path))
@@ -71,4 +75,26 @@ async def upload_media(request: Request, file: UploadFile):
         except Exception:
             logger.exception("describe_image failed for upload %s", filename)
 
-    return MediaUploadResponse(media_url=media_url, kind=kind, transcript=transcript, description=description)
+        if description:
+            try:
+                classification = ai_classify_complaint(description)
+                if not classification.get("fallback"):
+                    cat_val = classification.get("category")
+                    pri_val = classification.get("priority")
+                    if cat_val in Category._value2member_map_:
+                        category = Category(cat_val)
+                    if pri_val in Priority._value2member_map_:
+                        priority = Priority(pri_val)
+            except Exception:
+                logger.exception("classify_complaint failed for image upload %s", filename)
+                category = None
+                priority = None
+
+    return MediaUploadResponse(
+        media_url=media_url,
+        kind=kind,
+        transcript=transcript,
+        description=description,
+        category=category,
+        priority=priority,
+    )
