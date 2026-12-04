@@ -192,6 +192,8 @@
   .bb-root.bb-sad { --ry: 10deg; --rx: 18deg; --rz: 4deg; --glow: #9fb4ff; }
   .bb-root.bb-sad .bb-eye { height: 9px; top: 22px; border-radius: 8px 8px 0 0; }
   .bb-root.bb-sad .bb-mouth { border-bottom: none; border-top: 3px solid var(--glow); border-radius: 10px 10px 0 0; top: 42px; }
+  /* Smaller on ordinary screens so the mascot stops covering page content. */
+  @media (max-width: 1440px) { .bb-root { transform: scale(.78); transform-origin: bottom left; } }
   .bb-root.bb-smug { --ry: 22deg; --rx: 6deg; --rz: 9deg; --glow: #ffd54a; }
   .bb-root.bb-smug .bb-eye { height: 8px; top: 24px; border-radius: 0 0 10px 10px; }
   .bb-root.bb-smug .bb-mouth { height: 8px; width: 22px; border-bottom: 3px solid var(--glow); border-top: none; border-radius: 0 0 14px 0; top: 38px; transform: translateX(6px) rotate(-10deg); }
